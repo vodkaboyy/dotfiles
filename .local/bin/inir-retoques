@@ -14,3 +14,44 @@ o=H+"/.config/quickshell/inir/modules/shared/overview/OrbitOrbitalStage.qml"; t=
 if t.count(a)==1: open(o,"w").write(t.replace(a,"opacity: liveShot.streaming ? 0 : 1 - previewImage.opacity\n")); print("vista de escritorios arreglada")
 o=H+"/.config/quickshell/inir/modules/ii/bar/Workspaces.qml"; t=open(o).read(); a="            if (name.length > 0)\n                return name\n"; b="            if (name.length > 0 && !root.numberMap?.length)\n                return name\n"      # números normales en la barra, no el nombre interno (I, II)
 if t.count(a)==1: shutil.copy(o,D+"Workspaces.original.qml"); open(o,"w").write(t.replace(a,b)); print("números de la barra puestos")
+def cambia(f,pares,marca,aviso):
+    """cambia trozos de un archivo de iNiR solo si están todos y aún no se habían cambiado"""
+    o=H+"/.config/quickshell/inir/modules/ii/bar/"+f; t=open(o).read()
+    if marca in t: return
+    if any(t.count(a)!=1 for a,_ in pares): print(f+" cambió en iNiR: no se toca"); return
+    for a,b in pares: t=t.replace(a,b)
+    open(o+".tmp","w").write(t); os.replace(o+".tmp",o); print(aviso)
+# botón de la barra: volumen de cada aplicación (clic) y silencio (clic derecho)
+a="        Loader {\n            readonly property bool micInUse:"
+cambia("UtilButtons.qml",[(a,"""        CircleUtilButton {
+            id: volumenPropio
+            Layout.alignment: Qt.AlignVCenter
+            readonly property bool mudo: Audio.sink?.audio?.muted ?? false
+            onClicked: Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/volumen"])
+            altAction: () => { if (Audio.sink?.audio) Audio.sink.audio.muted = !Audio.sink.audio.muted }
+            MaterialSymbol {
+                horizontalAlignment: Qt.AlignHCenter
+                fill: 1
+                text: volumenPropio.mudo ? "volume_off" : "volume_up"
+                iconSize: Appearance.font.pixelSize.large
+                color: Appearance.colors.colOnLayer2
+                StyledToolTip { extraVisibleCondition: volumenPropio.buttonHovered; text: "Volumen de cada aplicación" }
+            }
+        }
+
+"""+a)],"volumenPropio","botón de volumen puesto")
+# qBittorrent en la bandeja: una flecha de descarga en vez de su logotipo
+v="visible: !(Config.options?.material?.bar?.tray?.monochromeIcons ?? false)"; l="active: Config.options?.material?.bar?.tray?.monochromeIcons ?? false"
+cambia("SysTrayItem.qml",[(v,v.replace("visible: ","visible: !root.esTorrent && ")),(l,l.replace("active: ","active: !root.esTorrent && (")+")"),
+    ("    IconImage {\n        id: trayIcon\n","""    readonly property bool esTorrent: ((item?.id ?? "") + (item?.title ?? "") + (item?.tooltipTitle ?? "")).toLowerCase().includes("qbittorrent")
+    MaterialSymbol {
+        visible: root.esTorrent
+        anchors.centerIn: parent
+        text: "download"
+        iconSize: Appearance.font.pixelSize.larger
+        color: Appearance.colors.colOnLayer0
+    }
+
+    IconImage {
+        id: trayIcon
+""")],"esTorrent","icono de qBittorrent puesto")

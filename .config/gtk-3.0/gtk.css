@@ -4,39 +4,39 @@
  */
 
 @define-color accent_color #aa9bf2;
-@define-color accent_fg_color #42386f;
+@define-color accent_fg_color #1b1b1d;
 @define-color accent_bg_color #aa9bf2;
 
 @define-color window_bg_color #18181b;
-@define-color window_fg_color #e6e6ee;
+@define-color window_fg_color #e2e2ea;
 
 @define-color headerbar_bg_color #18181b;
-@define-color headerbar_fg_color #e6e6ee;
+@define-color headerbar_fg_color #e2e2ea;
 
-@define-color popover_bg_color #1a1a1c;
-@define-color popover_fg_color #e6e6ee;
+@define-color popover_bg_color #1f1f21;
+@define-color popover_fg_color #e2e2ea;
 
 @define-color view_bg_color #18181b;
-@define-color view_fg_color #e6e6ee;
+@define-color view_fg_color #e2e2ea;
 
-@define-color card_bg_color #171719;
-@define-color card_fg_color #e6e6ee;
+@define-color card_bg_color #1b1b1d;
+@define-color card_fg_color #e2e2ea;
 
 @define-color success_color #8877da;
-@define-color warning_color #9079ff;
-@define-color error_color #8b73ff;
-@define-color destructive_color #8b73ff;
+@define-color warning_color #836cf1;
+@define-color error_color #b9abff;
+@define-color destructive_color #b9abff;
 @define-color success_bg_color #8877da;
-@define-color warning_bg_color #9079ff;
-@define-color error_bg_color #8b73ff;
-@define-color destructive_bg_color #8b73ff;
+@define-color warning_bg_color #836cf1;
+@define-color error_bg_color #b9abff;
+@define-color destructive_bg_color #b9abff;
 @define-color success_fg_color #18181b;
 @define-color warning_fg_color #18181b;
 @define-color error_fg_color #18181b;
 @define-color destructive_fg_color #18181b;
 
 @define-color sidebar_bg_color #18181b;
-@define-color sidebar_fg_color #e6e6ee;
+@define-color sidebar_fg_color #e2e2ea;
 @define-color sidebar_border_color #18181b;
 @define-color sidebar_backdrop_color #18181b;
 
@@ -55,23 +55,23 @@ headerbar separator {
 placessidebar,
 placessidebar list {
     background-color: #18181b;
-    color: #e6e6ee;
+    color: #e2e2ea;
     border-right: none;
 }
 
 placessidebar row {
     background-color: transparent;
-    color: #e6e6ee;
+    color: #e2e2ea;
 }
 
 placessidebar row:hover {
-    background-color: #2b2b2d;
+    background-color: #303032;
 }
 
 placessidebar row:selected,
 placessidebar row:selected:hover {
-    background-color: #39393c;
-    color: #e6e6ee;
+    background-color: #414144;
+    color: #e2e2ea;
 }
 
 placessidebar image {
@@ -93,54 +93,54 @@ treeview.view:selected,
 .view:selected,
 list row:selected,
 listbox row:selected {
-    background-color: #39393c;
-    color: #e6e6ee;
+    background-color: #414144;
+    color: #e2e2ea;
 }
 
 treeview.view:selected:hover,
 .view:selected:hover,
 list row:selected:hover,
 listbox row:selected:hover {
-    background-color: #444447;
-    color: #e6e6ee;
+    background-color: #4b4b4e;
+    color: #e2e2ea;
 }
 
 /* Context menus and popovers */
 popover,
 popover.background {
-    background-color: #1a1a1c;
-    color: #e6e6ee;
+    background-color: #1f1f21;
+    color: #e2e2ea;
 }
 
 menu,
 .context-menu,
 .popup {
-    background-color: #1a1a1c;
-    color: #e6e6ee;
+    background-color: #1f1f21;
+    color: #e2e2ea;
 }
 
 menuitem {
-    color: #e6e6ee;
+    color: #e2e2ea;
 }
 
 menuitem:hover,
 menuitem:selected {
-    background-color: #2b2b2d;
+    background-color: #303032;
 }
 
 menuitem:active,
 menuitem:selected:active {
-    background-color: #39393c;
-    color: #e6e6ee;
+    background-color: #414144;
+    color: #e2e2ea;
 }
 
 button:hover {
-    background-color: #2b2b2d;
+    background-color: #303032;
 }
 
 button:active {
-    background-color: #39393c;
-    color: #e6e6ee;
+    background-color: #414144;
+    color: #e2e2ea;
 }
 
 button.suggested-action:not(.flat):not(:disabled) {
@@ -166,5 +166,5 @@ spinbutton:focus {
 }
 
 menu separator {
-    background-color: alpha(#e6e6ee, 0.12);
+    background-color: alpha(#e2e2ea, 0.12);
 }

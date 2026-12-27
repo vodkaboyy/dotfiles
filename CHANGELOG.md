@@ -5,6 +5,14 @@ Todos los cambios relevantes de esta configuración se documentan aquí.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el proyecto sigue [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.1.1] — 2026-12-26
+
+### Añadido
+- Botón de volumen en la barra: clic para el panel, clic derecho para silenciar.
+
+### Cambiado
+- El icono de qBittorrent en la barra es una flecha de descarga, a juego con los demás.
+
 ## [1.1.0] — 2026-12-26
 
 ### Añadido

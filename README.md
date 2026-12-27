@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img alt="Versión" src="https://img.shields.io/badge/versi%C3%B3n-1.1.0-2f6f4e">
+  <img alt="Versión" src="https://img.shields.io/badge/versi%C3%B3n-1.1.1-2f6f4e">
   <img alt="Sistema" src="https://img.shields.io/badge/CachyOS%20%C2%B7%20Arch-1793D1">
   <img alt="niri" src="https://img.shields.io/badge/niri-26.04-7F52FF">
   <img alt="iNiR" src="https://img.shields.io/badge/iNiR-3.3.1-555555">
@@ -24,7 +24,7 @@
 Aquí está la configuración completa de mi escritorio: las ventanas, la barra, los widgets, la terminal y los temas de los programas. Todo comparte
 una base gris oscuro (`#17171a`), blanco y negro, y **un solo color de acento** que sale del fondo de pantalla y cambia en todas partes a la vez.
 
-**Versión 1.1.0** · CachyOS o Arch Linux · PC o laptop · Se instala con respaldo y se puede deshacer.
+**Versión 1.1.1** · CachyOS o Arch Linux · PC o laptop · Se instala con respaldo y se puede deshacer.
 
 ## Índice
 
