@@ -110,6 +110,7 @@ binds {
     // Fondo de pantalla: siguiente / volver al anterior
     Mod+P repeat=false { spawn "/home/vodkaboy/.local/bin/ficha"; }
     Mod+F1 repeat=false { spawn "/home/vodkaboy/.local/bin/chuleta"; }
+    Mod+F2 repeat=false { spawn "/home/vodkaboy/.local/bin/volumen"; }
     Mod+J repeat=false { spawn "/home/vodkaboy/.local/bin/juegos"; }
     Mod+M repeat=false { spawn "/home/vodkaboy/.local/bin/btop-grande"; }
     Ctrl+Alt+Right { spawn "/home/vodkaboy/.local/bin/fondo" "siguiente"; }

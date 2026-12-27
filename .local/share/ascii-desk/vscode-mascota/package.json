@@ -1,0 +1,26 @@
+{
+  "name": "ascii-mascota",
+  "displayName": "ASCII Mascota",
+  "description": "Un gato ASCII que reacciona a lo que escribes, a Git y a los errores, y una página de inicio",
+  "version": "1.0.3",
+  "publisher": "local",
+  "license": "GPL-3.0",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "extensionKind": ["ui"],
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "mascota.inicio", "title": "Página de inicio ASCII", "category": "Mascota" }
+    ],
+    "keybindings": [
+      { "command": "mascota.inicio", "key": "ctrl+alt+h" },
+      { "command": "git-log--graph.toggle", "key": "ctrl+alt+g" }
+    ],
+    "views": {
+      "explorer": [{ "id": "mascota.explorador", "name": "Mascota", "type": "webview", "visibility": "visible", "initialSize": 2 }],
+      "scm": [{ "id": "mascota.git", "name": "Mascota", "type": "webview", "visibility": "visible", "initialSize": 2 }]
+    }
+  }
+}

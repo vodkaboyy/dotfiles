@@ -95,7 +95,8 @@ ShellRoot {
         Item { anchors.fill: parent; HoverHandler { id: encima } }
         MouseArea {
             id: monitor
-            x: 1330; y: 212; width: root.nada ? 570 : 0; height: root.nada ? 340 : 0
+            readonly property real fx: parent.width / 1920; readonly property real fy: parent.height / 1080
+            x: 1330 * fx; y: 212 * fy; width: root.nada ? 570 * fx : 0; height: root.nada ? 340 * fy : 0
             cursorShape: Qt.PointingHandCursor
             onClicked: Quickshell.execDetached([root.casa + "/.local/bin/btop-grande"])
         }

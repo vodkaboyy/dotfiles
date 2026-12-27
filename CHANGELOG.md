@@ -5,6 +5,17 @@ Todos los cambios relevantes de esta configuración se documentan aquí.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el proyecto sigue [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.1.0] — 2026-12-26
+
+### Añadido
+- Volumen por aplicación (`Win + F2`), que además baja la música cuando suena otra cosa.
+- Mascota y página de inicio ASCII en Code, y el gráfico de Git con el color de acento.
+- `preparar.sh`, `activar.sh` y `sincronizar.sh`, y una guía para asistentes de IA.
+
+### Cambiado
+- Los widgets se adaptan al tamaño de la pantalla.
+- Instrucciones más sencillas, con un apartado para laptops.
+
 ## [1.0.0] — 2026-12-26
 
 ### Añadido

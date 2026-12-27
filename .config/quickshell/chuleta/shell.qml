@@ -27,7 +27,7 @@ ShellRoot {
         ["ESCRITORIOS", [["Win", "↑ ↓", "cambiar de escritorio"], ["Alt", "Tab", "siguiente escritorio"], ["Win", "1…9", "ir a uno concreto"], ["Win", "Ctrl", "N", "crear uno nuevo"], ["Win", "Ctrl", "Shift", "N", "llevar la ventana a uno nuevo"], ["Win", "Ctrl", "1…9", "mover la ventana a uno"]]],
         ["ASPECTO", [["Ctrl", "Alt", "T", "carrusel: fondos y color de todo"], ["Ctrl", "Alt", "→", "fondo siguiente"], ["Ctrl", "Alt", "←", "fondo anterior"], ["Win", "P", "ficha del equipo"]]],
         ["CAPTURAS", [["Win", "Shift", "S", "recortar pantalla"], ["ImprPant", "captura normal"], ["Alt", "ImprPant", "solo la ventana"], ["Win", "Shift", "R", "grabar con sonido"], ["Win", "Shift", "X", "copiar texto de la pantalla"]]],
-        ["MÚSICA Y SONIDO", [["Win", "Shift", "P", "pausa / seguir"], ["Win", "Shift", "N", "siguiente canción"], ["Win", "Shift", "B", "canción anterior"], ["Win", "Shift", "M", "silenciar"]]],
+        ["MÚSICA Y SONIDO", [["Win", "F2", "volumen de cada aplicación"], ["Win", "Shift", "P", "pausa / seguir"], ["Win", "Shift", "N", "siguiente canción"], ["Win", "Shift", "B", "canción anterior"], ["Win", "Shift", "M", "silenciar"]]],
         ["SISTEMA", [["Win", "V", "historial de copiado"], ["Win", "A", "sonido, red y avisos"], ["Ctrl", "Shift", "Esc", "administrador de tareas"], ["Win", "Shift", "Q", "apagar, reiniciar, salir"]]],
         ["EN LOS JUEGOS", [["F10", "ver / ocultar el panel de FPS"], ["F12", "captura en juegos de Steam"], ["Win", "F", "pantalla completa"]]]]
     function vale(f: var): bool { return !busca || f.join(" ").toLowerCase().includes(busca.toLowerCase()) }

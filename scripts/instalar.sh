@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 
 ESCRITORIO=(.config/niri .config/inir .config/quickshell .config/systemd .local/share/ascii-desk .local/bin)
 TERMINAL=(.config/kitty .config/fish .config/starship.toml .config/btop .config/cava .config/fastfetch)
-TEMAS=(.config/gtk-3.0 .config/gtk-4.0 .config/qt6ct .config/spicetify .config/obs-studio .config/MangoHud ".config/Code - OSS" .vscode-oss)
+TEMAS=(.config/gtk-3.0 .config/gtk-4.0 .config/qt6ct .config/spicetify .config/obs-studio .config/MangoHud ".config/Code - OSS")
 
 simular=0; rutas=()
 for a in "$@"; do
@@ -45,4 +45,5 @@ done < <(find "${rutas[@]}" -type f -print0)
 
 echo; echo "$nuevos nuevos, $cambiados cambiados, $iguales iguales."
 if [ $simular -eq 1 ]; then echo "Era una simulación: no se tocó nada."; exit 0; fi
+echo "Ahora ejecuta: scripts/activar.sh"
 if [ -d "$respaldo" ]; then echo "Lo anterior quedó en: $respaldo"; echo "Para volver atrás:   scripts/restaurar.sh \"$respaldo\""; fi

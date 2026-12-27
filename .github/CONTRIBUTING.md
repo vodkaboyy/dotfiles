@@ -11,9 +11,10 @@ Es mi configuración personal, pero las correcciones y las ideas son bienvenidas
 
 1. Crea una rama desde `develop`: `git switch -c fix/mi-cambio`.
 2. Haz cambios pequeños y coherentes.
-3. Ejecuta `scripts/revisar.sh` y `scripts/instalar.sh --simular`.
-4. Abre un Pull Request hacia `develop` usando la plantilla.
-5. Al publicar una versión: anota las novedades en `CHANGELOG.md`, une `develop` a `main` y etiqueta `vX.Y.Z`.
+3. Si cambiaste la configuración de tu equipo, tráela con `scripts/sincronizar.sh` y mira `git diff`.
+4. Ejecuta `scripts/revisar.sh` y `scripts/instalar.sh --simular`.
+5. Abre un Pull Request hacia `develop` usando la plantilla.
+6. Al publicar una versión: anota las novedades en `CHANGELOG.md`, une `develop` a `main` y etiqueta `vX.Y.Z`.
 
 ## Convenciones
 

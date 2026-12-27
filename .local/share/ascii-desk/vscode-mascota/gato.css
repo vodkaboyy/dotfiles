@@ -1,0 +1,16 @@
+:root{--a:var(--vscode-focusBorder,#aa9bf2);--t:var(--vscode-foreground,#d8d8dc);--s:var(--vscode-descriptionForeground,#8a8a93);--l:var(--vscode-widget-border,#232329)}
+*{box-sizing:border-box}
+body{margin:0;padding:6px 0;background:transparent;color:var(--t);font-family:'JetBrainsMono Nerd Font Mono',monospace;overflow-x:hidden}
+pre{margin:0;font:inherit;white-space:pre;line-height:1.18}
+#caja{display:flex;flex-direction:column;align-items:center;cursor:pointer;user-select:none}
+#gato{font-size:12px;color:var(--t)} #gato b{color:var(--a);font-weight:400}
+#globo{margin:0 0 4px;font-size:11px;min-height:1.4em;color:var(--s);text-align:center;padding:0 8px} #globo b{color:var(--a);font-weight:600}
+.inicio{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:26px;padding:24px}
+#titulo{font-size:clamp(7px,1.35vw,14px);line-height:1;color:var(--t)} #titulo b{color:var(--a);font-weight:400}
+.inicio #gato{font-size:16px} .inicio #globo{font-size:13px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:36px;width:min(640px,100%)}
+h2{font-size:11px;font-weight:400;color:var(--a);margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--l)}
+button{display:flex;align-items:center;width:100%;gap:10px;padding:6px 8px;background:none;border:0;border-radius:4px;color:var(--t);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+button i{color:var(--s);font-style:normal} button kbd{margin-left:auto;font:inherit;font-size:11px;color:var(--s)}
+button:hover,button:focus-visible{background:var(--vscode-list-hoverBackground,#141418);outline:none} button:hover i,button:focus-visible i{color:var(--a)}
+.vista{padding:2px 0;overflow:hidden} .vista #gato{font-size:clamp(9px,11.5vh,15px);line-height:1.12} .vista #globo{margin:0;font-size:10.5px}

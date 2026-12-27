@@ -1,0 +1,10 @@
+ms-ceintl.vscode-language-pack-es
+miguelsolorio.symbols
+miguelsolorio.fluent-icons
+phil294.git-log--graph
+usernamehw.errorlens
+ms-python.python
+detachhead.basedpyright
+biomejs.biome
+bradlc.vscode-tailwindcss
+qwtel.sqlite-viewer

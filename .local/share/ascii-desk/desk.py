@@ -15,6 +15,20 @@ P={"reloj":(36,66,640,240,17,0,["python3",W,"clock"]),
  "bonsai":(1430,560,480,510,8,0,["python3",W,"bonsai"])}
 # x,y del centro, ancho, alto, fuerza
 MANCHAS=[[300,175,860,330,.86],[270,548,620,620,.7],[300,940,740,300,.88],[925,560,900,1000,.66],[925,985,900,420,.9],[1595,120,820,220,.8],[1590,385,820,480,.88],[1660,830,760,680,.84],[1380,835,300,520,.6]]
+def pantalla():
+    """Ancho y alto útiles de la primera pantalla. ASCII_PANTALLA=1366x768 sirve para probar otra medida."""
+    try:
+        if e:=os.environ.get("ASCII_PANTALLA"): return tuple(map(int,e.split("x")))
+        o=json.loads(subprocess.run(["niri","msg","--json","outputs"],capture_output=True,text=True,timeout=3).stdout)
+        l=[x["logical"] for x in o.values() if x.get("logical")]; l.sort(key=lambda r:(r["x"],r["y"])); return l[0]["width"],l[0]["height"]
+    except Exception: return 1920,1080
+def adapta():
+    """Las medidas de arriba son para 1920x1080: en otra pantalla se reparten igual y la letra se ajusta."""
+    W,H=pantalla(); fx,fy=W/1920,H/1080; k=min(fx,fy)
+    if (W,H)==(1920,1080): return
+    for n,(x,y,w,h,f,o,c) in P.items(): P[n]=(round(x*fx),round(y*fy),round(w*fx),round(h*fy),max(3,round(f*k*2)/2),o,c)
+    MANCHAS[:]=[[round(x*fx),round(y*fy),round(w*fx),round(h*fy),s] for x,y,w,h,s in MANCHAS]
+adapta()
 C=os.path.expanduser("~/.cache/ascii-desk/")
 def escena():
     """sombras y medusa (Quickshell)"""

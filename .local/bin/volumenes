@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""volumenes vigilar: baja la música mientras suena otra aplicación y la devuelve a su volumen cuando calla.
+volumenes ajustes: muestra la configuración. Se cambia desde el panel (Win+F2)."""
+import json,os,signal,struct,subprocess,sys,threading,time
+H=os.path.expanduser("~"); C=H+"/.local/share/ascii-desk/volumen.json"; G=H+"/.cache/ascii-desk/volumen-musica.json"
+BASE={"atenuar":True,"nivel":30,"musica":["spotify"]}
+RUIDO=260          # por debajo de esto (de 32768) se considera silencio
+ENTRA,SALE=.5,2.5  # segundos sonando para bajar la música, y callada para devolverla
+def ajustes():
+    try: d=json.load(open(C)); return {**BASE,**{k:v for k,v in d.items() if k in BASE and type(v) is type(BASE[k])}}
+    except (OSError,ValueError,AttributeError): return dict(BASE)
+def entradas():
+    try: return json.loads(subprocess.run(["pactl","-f","json","list","sink-inputs"],capture_output=True,text=True,timeout=5).stdout or "[]")
+    except (ValueError,subprocess.TimeoutExpired): return None
+def nombre(e): p=e.get("properties",{}); return (p.get("application.name","")+" "+p.get("application.process.binary","")+" "+p.get("node.name","")).lower()
+def nivel(e):
+    v=[x["value"] for x in e.get("volume",{}).values()]; return max(v)/65536 if v else 0
+def pon(i,v): subprocess.run(["pactl","set-sink-input-volume",str(i),str(round(max(0,min(1.5,v))*65536))],capture_output=True,timeout=5)
+class Oido:
+    """Escucha una aplicación y recuerda cuándo sonó."""
+    def __init__(s,i):
+        s.desde=s.ultimo=0.0
+        s.p=subprocess.Popen(["parec",f"--monitor-stream={i}","--format=s16le","--rate=4000","--channels=1","--latency-msec=100"],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+        threading.Thread(target=s.oye,daemon=True).start()
+    def oye(s):
+        while b:=s.p.stdout.read(800):
+            m=struct.unpack(f"<{len(b)//2}h",b[:len(b)//2*2])
+            if m and max(map(abs,m))>RUIDO:
+                t=time.monotonic()
+                if t-s.ultimo>.6: s.desde=t
+                s.ultimo=t
+    def suena(s,ya):
+        t=time.monotonic(); return t-s.ultimo<SALE if ya else (t-s.ultimo<.4 and s.ultimo-s.desde>ENTRA)
+    def fin(s): s.p.terminate(); s.p.wait()
+def guarda(d):
+    os.makedirs(os.path.dirname(G),exist_ok=True); open(G+".tmp","w").write(json.dumps(d)); os.replace(G+".tmp",G)
+def vigilar():
+    oidos={}; bajo={}      # bajo: id de la música -> [volumen de antes, volumen puesto]
+    def devolver():
+        for e in entradas() or []:
+            b=bajo.pop(e["index"],None)
+            if b and abs(nivel(e)-b[1])<.03:      # si lo moviste a mano, se respeta
+                for k in range(1,9): pon(e["index"],b[1]+(b[0]-b[1])*k/8); time.sleep(.06)
+        bajo.clear(); guarda({})
+    def salir(*_): raise SystemExit
+    signal.signal(signal.SIGTERM,salir); signal.signal(signal.SIGINT,salir)
+    try: viejo=json.load(open(G))      # se cortó con la música baja: devolverla
+    except (OSError,ValueError): viejo={}
+    if viejo:
+        a=ajustes()
+        for e in entradas() or []:
+            if any(m in nombre(e) for m in a["musica"]) and "antes" in viejo and abs(nivel(e)-viejo["puesto"])<.03: pon(e["index"],viejo["antes"])
+        guarda({})
+    try:
+        while True:
+            a=ajustes(); L=entradas()
+            if L is None: time.sleep(1); continue
+            mus=[e for e in L if any(m in nombre(e) for m in a["musica"])]; activa=[e for e in mus if not e.get("corked") and not e.get("mute")]
+            otras={e["index"] for e in L if e not in mus and not e.get("corked") and not e.get("mute") and e.get("properties",{}).get("media.role")!="event"} if a["atenuar"] and activa else set()
+            for i in [i for i in oidos if i not in otras]: oidos.pop(i).fin()
+            for i in otras-set(oidos): oidos[i]=Oido(i)
+            if any(o.suena(bool(bajo)) for o in oidos.values()):
+                for e in activa:
+                    if e["index"] in bajo: continue
+                    v=nivel(e); n=v*a["nivel"]/100; bajo[e["index"]]=[v,n]; guarda({"antes":v,"puesto":n})
+                    for k in range(1,6): pon(e["index"],v+(n-v)*k/5); time.sleep(.04)
+            elif bajo: devolver()
+            time.sleep(.25 if oidos else 1)
+    finally:
+        for o in oidos.values(): o.fin()
+        if bajo: devolver()
+if sys.argv[1:]==["vigilar"]: vigilar()
+elif sys.argv[1:]==["ajustes"]: print(json.dumps(ajustes()))
+else: print(__doc__)
