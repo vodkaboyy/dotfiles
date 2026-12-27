@@ -1,0 +1,3 @@
+#!/bin/sh
+# Abre la chuleta de atajos, o la cierra si ya está abierta
+qs -c chuleta ipc call chuleta cerrar >/dev/null 2>&1 || exec qs -n -d -c chuleta

@@ -1,0 +1,179 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// 90 — Your personal overrides
+// ─────────────────────────────────────────────────────────────────────────────
+//
+// This file is YOURS. iNiR updates will never overwrite it.
+// Put any custom configuration here: extra binds, per-app window rules,
+// output configuration, named workspaces, etc.
+//
+// Since Niri evaluates config top-to-bottom, settings here take effect
+// after all other config.d files. For window-rule properties, all matching
+// rules accumulate. For scalar values (like gaps), the last one wins.
+//
+// Examples:
+//
+//   // Named workspaces (sticky, always present)
+//   workspace "browser"
+//   workspace "code"
+//   workspace "music"
+//
+//   // Per-app workspace assignment
+//   window-rule {
+//       match app-id="firefox"
+//       open-on-workspace "browser"
+//   }
+//
+//   // Extra keybind
+//   binds {
+//       Mod+P { spawn "rofi" "-show" "drun"; }
+//   }
+//
+//   // Output config for your specific monitor
+//   output "DP-1" {
+//       mode "3440x1440@100.000"
+//       scale 1
+//       position x=0 y=0
+//   }
+// ─────────────────────────────────────────────────────────────────────────────
+
+// ═══ Aspecto del video (Elvislrd/inir-niri) ═══
+// Transparencia en todas las apps (menos juegos, videos y fotos): se ve el fondo suavizado detrás, nunca los widgets
+blur {
+    passes 2
+    offset 2.0
+}
+window-rule {
+    exclude app-id=r#"(?i)(^steam_app_|play\.pvzge\.com|vlc|mpv|gwenview|gamescope|wine|\.exe$)"#
+    exclude title=r#"(?i)^picture.in.picture$"#
+    opacity 0.86
+    draw-border-with-background false
+    background-effect {
+        blur true
+        xray true
+        noise 0.02
+        saturation 1.0
+    }
+}
+layer-rule {
+    match namespace="^quickshell:(overview|orbit)$"
+    background-effect {
+        blur false
+        xray false
+    }
+}
+
+// ═══ Atajos: paneles del video y estilo Windows ═══
+binds {
+    Mod+B { spawn "inir" "dashboard" "toggle"; }
+    Mod+U { spawn "inir" "sidebarLeft" "toggle"; }
+    Mod+A { spawn "inir" "sidebarRight" "toggle"; }
+    Mod+N { spawn "inir" "controlPanel" "toggle"; }
+    Mod+O { spawn "inir" "orbit" "open"; }
+
+    Mod+S repeat=false { spawn "inir" "overview" "toggle"; }
+    Mod+R repeat=false { spawn "inir" "overview" "toggle"; }
+    Mod+E { spawn "dolphin"; }
+    Mod+I { spawn "inir" "settings"; }
+    Mod+L allow-when-locked=true { spawn "inir" "lock" "activate"; }
+    Alt+F4 repeat=false { close-window; }
+    Ctrl+Shift+Escape { spawn "missioncenter"; }
+    // Win+flechas arriba/abajo = escritorios (sin tope); Win+X = agrandar / restaurar
+    Mod+Up { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio" "atras"; }
+    Mod+Down { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio"; }
+    Mod+X repeat=false { maximize-column; }
+    Mod+Alt+Up { focus-window-up; }
+    Mod+Alt+Down { focus-window-down; }
+    Mod+Alt+Space { toggle-window-floating; }
+    Mod+Z { switch-preset-column-width; }
+    // sin tope: del último escritorio se pasa al primero, y al revés
+    Mod+Ctrl+Right { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio"; }
+    Mod+Ctrl+Left { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio" "atras"; }
+    Mod+Page_Down { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio"; }
+    Mod+Page_Up { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio" "atras"; }
+    Mod+WheelScrollDown cooldown-ms=150 { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio"; }
+    Mod+WheelScrollUp cooldown-ms=150 { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio" "atras"; }
+    Mod+WheelScrollRight cooldown-ms=150 { spawn "/home/vodkaboy/.local/bin/espacios" "derecha"; }
+    Mod+WheelScrollLeft cooldown-ms=150 { spawn "/home/vodkaboy/.local/bin/espacios" "izquierda"; }
+    Mod+Shift+WheelScrollDown cooldown-ms=150 { spawn "/home/vodkaboy/.local/bin/espacios" "derecha"; }
+    Mod+Shift+WheelScrollUp cooldown-ms=150 { spawn "/home/vodkaboy/.local/bin/espacios" "izquierda"; }
+    Mod+Ctrl+D { focus-workspace 99; }
+
+    // Alt+Tab = escritorios, Ctrl+Tab = ventanas del escritorio, F11 = pantalla completa
+    Alt+Tab { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio"; }
+    Alt+Shift+Tab { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio" "atras"; }
+    Ctrl+Tab { spawn "/home/vodkaboy/.local/bin/ciclar" "ventana"; }
+    Ctrl+Shift+Tab { spawn "/home/vodkaboy/.local/bin/ciclar" "ventana" "atras"; }
+    // Escritorio nuevo / llevar la ventana actual a uno nuevo
+    Mod+Ctrl+N repeat=false { spawn "/home/vodkaboy/.local/bin/espacios" "nuevo"; }
+    Mod+Ctrl+Shift+N repeat=false { spawn "/home/vodkaboy/.local/bin/espacios" "llevar"; }
+    F11 repeat=false { fullscreen-window; }
+    // Fondo de pantalla: siguiente / volver al anterior
+    Mod+P repeat=false { spawn "/home/vodkaboy/.local/bin/ficha"; }
+    Mod+F1 repeat=false { spawn "/home/vodkaboy/.local/bin/chuleta"; }
+    Mod+J repeat=false { spawn "/home/vodkaboy/.local/bin/juegos"; }
+    Mod+M repeat=false { spawn "/home/vodkaboy/.local/bin/btop-grande"; }
+    Ctrl+Alt+Right { spawn "/home/vodkaboy/.local/bin/fondo" "siguiente"; }
+    Ctrl+Alt+Left  { spawn "/home/vodkaboy/.local/bin/fondo" "anterior"; }
+    // Moverse entre ventanas; después de la última, Derecha = hueco con solo el fondo y la barra. Izquierda vuelve.
+    Mod+Right { spawn "/home/vodkaboy/.local/bin/espacios" "derecha"; }
+    Mod+Left  { spawn "/home/vodkaboy/.local/bin/espacios" "izquierda"; }
+}
+
+environment {
+    QT_STYLE_OVERRIDE "Breeze"
+}
+
+// The Binding of Isaac a pantalla completa (el lanzador de REPENTOGON no)
+window-rule {
+    match app-id="^steam_app_250900$" title="Binding of Isaac:"
+    open-fullscreen true
+}
+
+// ===== Escritorios y arranque =====
+// 1 = solo widgets · 2 = Spotify + VS Code · 3 = todo lo demás; se pueden crear más con Win+Ctrl+N (espacios.service)
+workspace "I"
+workspace "II"
+window-rule {
+    exclude app-id=r#"^(inir|inir-settings|org\.quickshell)$"#
+    open-maximized true
+}
+window-rule {
+    match app-id=r#"(?i)^(spotify|code|code-oss)$"#
+    open-on-workspace "II"
+    open-focused true
+}
+window-rule {
+    match at-startup=true app-id=r#"(?i)^(spotify|code|code-oss)$"#
+    open-focused false
+}
+spawn-at-startup "/home/vodkaboy/.local/bin/spotify-ascii"
+spawn-at-startup "code"
+
+window-rule {
+    match app-id=r#"(?i)^(brave|com\.obsproject)"#
+    opacity 0.94
+}
+
+// El hueco de Win+Derecha: una ventana invisible del ancho de la pantalla
+window-rule {
+    match title="^vacio-ascii$"
+    open-maximized true
+    open-floating false
+    open-focused true
+    opacity 0.0
+    background-effect { blur false; xray false; noise 0.0; }
+    draw-border-with-background false
+    focus-ring { off; }
+    border { off; }
+    shadow { off; }
+}
+
+// btop grande (Win+M o clic en los anillos del escritorio 1)
+window-rule {
+    match app-id="^btop-grande$"
+    open-maximized false
+    open-floating true
+    open-focused true
+    default-column-width { proportion 0.86; }
+    default-window-height { proportion 0.86; }
+}

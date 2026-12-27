@@ -1,0 +1,14 @@
+[Unit]
+Description=Widgets ASCII del escritorio
+After=niri.service inir.service
+PartOf=niri.service
+Requisite=niri.service
+
+[Service]
+ExecStartPre=/usr/bin/sleep 5
+ExecStart=/usr/bin/python3 /home/vodkaboy/.local/share/ascii-desk/desk.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=niri.service

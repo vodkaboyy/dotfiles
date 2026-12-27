@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Vuelve a poner lo propio dentro de iNiR (bloqueo y carrusel); hace falta tras actualizar iNiR. Se puede repetir."""
+import os,json,shutil,filecmp
+H=os.path.expanduser("~"); D=H+"/.local/share/ascii-desk/inir/"; P=H+"/.local/share/inir/plugins/ii/"; W=H+"/.config/quickshell/inir/modules/shared/wallpaperSelector/WallpaperSkewView.qml"
+shutil.copytree(D+"bloqueo",P+"bloqueo",dirs_exist_ok=True)
+m=json.load(open(P+"plugin.json"))
+if m["parts"].get("lockSurface")!="bloqueo/Bloqueo.qml":
+    m["parts"]["lockSurface"]="bloqueo/Bloqueo.qml"; open(P+"plugin.json.tmp","w").write(json.dumps(m,indent=2,ensure_ascii=False)+"\n"); os.replace(P+"plugin.json.tmp",P+"plugin.json"); print("bloqueo puesto")
+n=D+"carrusel/WallpaperSkewView.qml"
+if filecmp.cmp(W,n,False): pass
+elif filecmp.cmp(W,D+"carrusel/original.qml",False) or open(W).read().count("propio) ───"): shutil.copy(n,W); print("carrusel puesto")
+else: print("el carrusel de iNiR cambió: no se toca")
+o=H+"/.config/quickshell/inir/modules/shared/overview/OrbitOrbitalStage.qml"; t=open(o).read(); a="opacity: 1 - previewImage.opacity\n"      # vista de escritorios: sin icono gigante sobre la ventana
+if t.count(a)==1: open(o,"w").write(t.replace(a,"opacity: liveShot.streaming ? 0 : 1 - previewImage.opacity\n")); print("vista de escritorios arreglada")
+o=H+"/.config/quickshell/inir/modules/ii/bar/Workspaces.qml"; t=open(o).read(); a="            if (name.length > 0)\n                return name\n"; b="            if (name.length > 0 && !root.numberMap?.length)\n                return name\n"      # números normales en la barra, no el nombre interno (I, II)
+if t.count(a)==1: shutil.copy(o,D+"Workspaces.original.qml"); open(o,"w").write(t.replace(a,b)); print("números de la barra puestos")

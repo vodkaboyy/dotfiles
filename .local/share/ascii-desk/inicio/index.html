@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>inicio</title><style>
+:root{--a:#c7a6f0;--f:none}*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#0b0b0d;color:#d8d8dc;font:15px/1.5 "JetBrainsMono Nerd Font","JetBrains Mono",monospace;display:grid;place-items:center;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:var(--f) center/cover;opacity:.55}
+body:after{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at center,#0b0b0de0 0,#0b0b0d99 45%,#0b0b0d33 100%)}
+main{position:relative;z-index:1;width:min(760px,92vw);text-align:center}
+pre{margin:0;font:700 clamp(9px,1.35vw,17px)/1.15 "JetBrainsMono Nerd Font Mono",monospace;background:linear-gradient(#fff,#8d8d95);-webkit-background-clip:text;color:transparent}
+#h{font-size:22px;margin:26px 0 2px;letter-spacing:.12em;color:#fff}#d{color:#8a8a93;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+form{margin:30px 0 26px;display:flex;align-items:center;border:1px solid #33333b;border-radius:12px;background:#0e0e11d9;padding:0 18px;transition:border-color .2s}
+form:focus-within{border-color:var(--a)}form span{color:var(--a);font-weight:700}
+input{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:17px;padding:15px 12px;caret-color:var(--a)}input::placeholder{color:#5c5c66}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+nav a{color:#b9b9c2;text-decoration:none;border:1px solid #26262c;border-radius:10px;padding:8px 16px;background:#0e0e11b3;transition:.2s}
+nav a:hover,nav a:focus-visible{color:#fff;border-color:var(--a);outline:0}nav a:before{content:"› ";color:var(--a)}
+</style></head><body><main><pre aria-label="VODKABOY">
+██╗   ██╗ ██████╗ ██████╗ ██╗  ██╗ █████╗ ██████╗  ██████╗ ██╗   ██╗
+██║   ██║██╔═══██╗██╔══██╗██║ ██╔╝██╔══██╗██╔══██╗██╔═══██╗╚██╗ ██╔╝
+██║   ██║██║   ██║██║  ██║█████╔╝ ███████║██████╔╝██║   ██║ ╚████╔╝ 
+╚██╗ ██╔╝██║   ██║██║  ██║██╔═██╗ ██╔══██║██╔══██╗██║   ██║  ╚██╔╝  
+ ╚████╔╝ ╚██████╔╝██████╔╝██║  ██╗██║  ██║██████╔╝╚██████╔╝   ██║   
+  ╚═══╝   ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝  ╚═════╝    ╚═╝   </pre>
+<div id="h"></div><div id="d"></div>
+<form action="https://search.brave.com/search"><span>~$</span><input name="q" autofocus autocomplete="off" placeholder="buscar en internet"></form>
+<nav><a href="https://www.youtube.com">youtube</a><a href="https://www.tiktok.com">tiktok</a><a href="https://github.com">github</a><a href="https://mail.google.com">correo</a><a href="https://drive.google.com">drive</a><a href="https://web.whatsapp.com">whatsapp</a></nav>
+</main><script>
+const h=document.getElementById("h"),d=document.getElementById("d");
+function r(){const n=new Date();h.textContent=n.toLocaleTimeString("es",{hour:"2-digit",minute:"2-digit",hour12:false});d.textContent=n.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"})}r();setInterval(r,1000);
+function tema(t){document.documentElement.style.setProperty("--a",t.acc);document.documentElement.style.setProperty("--f",`url("${t.fondo}")`)}
+function lee(){const s=document.createElement("script");s.src="tema.js?"+Date.now();s.onload=()=>s.remove();document.head.append(s)}lee();setInterval(lee,8000);
+</script></body></html>

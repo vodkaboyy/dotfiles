@@ -1,0 +1,64 @@
+/* ZapZap (WhatsApp) en blanco y negro, estilo terminal, con UN solo acento: el del fondo ({ACC}). Lo copia programas.py. */
+:root, body, #app, #app [class], body > div, body > div [class] {
+  --WDS-accent: {ACC} !important; --WDS-accent-deemphasized: color-mix(in srgb, {ACC} 18%, #0a0a0b) !important; --WDS-accent-emphasized: #fff !important;
+  --WDS-content-action-emphasized: {ACC} !important; --WDS-content-external-link: {ACC} !important; --WDS-content-read: {ACC} !important;
+  --WDS-components-filter-surface-selected: {ACC} !important; --WDS-persistent-activity-indicator: {ACC} !important; --WDS-persistent-always-branded: {ACC} !important;
+  --WDS-secondary-positive: {ACC} !important; --WDS-secondary-positive-deemphasized: color-mix(in srgb, {ACC} 18%, #0a0a0b) !important;
+  --WDS-background-wash-plain: #0a0a0b !important; --WDS-background-wash-inset: #0a0a0b !important;
+  --WDS-background-elevated-wash-plain: #0a0a0b !important; --WDS-background-elevated-wash-inset: #0a0a0b !important;
+  --WDS-surface-default: #0a0a0b !important; --WDS-surface-emphasized: #0a0a0b !important; --WDS-surface-elevated-default: #111113 !important; --WDS-surface-elevated-emphasized: #1a1a1d !important;
+  --WDS-components-surface-nav-bar: #0a0a0b !important; --WDS-components-active-list-row: #1c1c1f !important; --WDS-surface-highlight: #161618 !important;
+  --WDS-content-default: #ececf0 !important; --WDS-content-action-default: #c4c4ca !important; --WDS-content-deemphasized: #86868e !important; --WDS-content-on-accent: #0a0a0b !important; --WDS-content-inverse: #0a0a0b !important;
+  --WDS-lines-divider: #232327 !important; --WDS-lines-outline-deemphasized: #2c2c31 !important; --WDS-lines-outline-default: #55555d !important;
+  --WDS-systems-chat-background-wallpaper: #0a0a0b !important; --WDS-systems-chat-foreground-wallpaper: transparent !important;
+  --WDS-systems-chat-surface-tray: #0a0a0b !important; --WDS-systems-chat-surface-composer: #0a0a0b !important;
+  --WDS-systems-bubble-surface-incoming: #141416 !important; --WDS-systems-bubble-surface-outgoing: color-mix(in srgb, {ACC} 16%, #0e0e10) !important;
+  --WDS-systems-bubble-surface-system: #141416 !important; --WDS-systems-bubble-surface-e2e: #141416 !important; --WDS-systems-bubble-surface-business: #141416 !important;
+  --WDS-systems-bubble-content-e2e: #86868e !important; --WDS-systems-bubble-content-deemphasized: #96969e !important;
+}
+body { background: #0a0a0b !important; }
+body, #app, #app span, #app div, #app input, #app button, #app p, #app h1, #app h2 { font-family: "JetBrainsMono Nerd Font Mono", "JetBrains Mono", "Noto Color Emoji", monospace !important; }
+::selection { background: {ACC}; color: #0a0a0b; }
+*::-webkit-scrollbar { width: 6px !important; height: 6px !important; }
+*::-webkit-scrollbar-track { background: transparent !important; }
+*::-webkit-scrollbar-thumb { background: #3a3a40 !important; border-radius: 0 !important; }
+*::-webkit-scrollbar-thumb:hover { background: {ACC} !important; }
+/* TODO en gris: iconos, fotos, emojis, stickers y videos. Color solo al pasar el cursor */
+#app img, #app svg, #app video, #app canvas, #app [role="img"], #app [data-icon], #app [style*="background-image"], #pane-side [data-testid="cell-frame-container"], #main [data-testid="msg-container"] { filter: grayscale(1); transition: filter .25s ease; }
+#app img:hover, #app video:hover, #pane-side [data-testid="cell-frame-container"]:hover, #pane-side [data-testid="cell-frame-container"]:hover :is(img, [role="img"], [style*="background-image"]), #main [data-testid="msg-container"]:hover, #main [data-testid="msg-container"]:hover :is(img, video, canvas, [role="img"], [style*="background-image"]) { filter: none; }
+#main header :is(img, span, svg), #side svg, [data-testid="intro-panel"] svg { filter: grayscale(1) !important; }
+/* esquinas rectas */
+#app button, #app [role="tab"], #app [role="button"], #app [role="textbox"], #app [contenteditable], #side [data-testid="chat-list-search-container"], #side [data-testid="chat-list-search-container"] *, #side [role="tablist"] *, #main footer *, #main [data-testid="msg-container"], #main [data-testid="msg-container"] > div, #pane-side [data-testid="cell-frame-container"], #pane-side [role="row"] > div, [data-testid="intro-panel-content"] button, [data-testid="intro-panel-content"] button * { border-radius: 0 !important; }
+/* columna de iconos */
+header[data-tab="2"] { border-right: 1px solid #232327 !important; }
+/* título de la lista en bloques */
+[data-testid="wa-wordmark"] { height: 40px !important; display: flex !important; align-items: center; overflow: visible !important; filter: none !important; }
+[data-testid="chatlist-header"] h2, [data-testid="drawer-title-body"] { overflow: visible !important; }
+[data-testid="wa-wordmark"] > * { display: none !important; }
+[data-testid="wa-wordmark"]::before { content: "█ █ █▀█ █▀▄ █▄▀ ▄▀█ █▄▄ █▀█ █▄█\A▀▄▀ █▄█ █▄▀ █ █ █▀█ █▄█ █▄█  █ "; display: block; white-space: pre; font: 400 11px/14px "JetBrainsMono Nerd Font Mono", monospace; letter-spacing: 0; color: {ACC}; }
+/* buscador como línea de comandos y filtros con marco */
+#side [data-testid="chat-list-search-container"] { background: #0a0a0b !important; }
+#side [data-testid="chat-list-search-container"]:focus-within { box-shadow: inset 0 -1px 0 {ACC}; }
+#side button[role="tab"][aria-selected="true"], #side button[role="tab"][aria-selected="true"] * { background: {ACC} !important; color: #0a0a0b !important; }
+/* filas de chats: línea fina entre ellas y la elegida con barra blanca */
+#pane-side [data-testid="cell-frame-container"] { border-bottom: 1px solid #17171a; }
+#pane-side [role="row"]:hover [data-testid="cell-frame-container"] { box-shadow: inset 2px 0 0 #6a6a72; }
+#pane-side [aria-selected="true"] [data-testid="cell-frame-container"], #pane-side [aria-selected="true"][data-testid="cell-frame-container"] { box-shadow: inset 3px 0 0 {ACC} !important; }
+#side { border-right: 1px solid #232327 !important; }
+#main header { border-bottom: 1px solid #232327 !important; background: #0a0a0b !important; }
+/* mensajes con marco fino; los tuyos más claros */
+#main .message-in [data-testid="msg-container"] > div:first-of-type { outline: 1px solid #26262a; outline-offset: -1px; }
+#main .message-out [data-testid="msg-container"] > div:first-of-type { outline: 1px solid color-mix(in srgb, {ACC} 38%, #0a0a0b); outline-offset: -1px; }
+#main [data-testid^="tail"], #main [data-icon^="tail"] { display: none !important; }
+#main footer { border-top: 1px solid #232327 !important; background: #0a0a0b !important; }
+#main footer [contenteditable] { caret-color: {ACC}; }
+/* conversación: estrellas y luna muy tenues */
+#main { background: {IMG:luna} center bottom -230px no-repeat, #0a0a0b {IMG:estrellas} !important; }
+#main [data-asset-chat-background-dark], #main [data-testid="conversation-panel-wrapper"], #main [data-testid="conversation-panel-body"], #main [data-testid="conversation-panel-messages"] { background: transparent !important; }
+#main [data-asset-chat-background-dark] { opacity: 0 !important; }
+/* pantalla sin chat abierto */
+[data-testid="intro-panel"] { background: #0a0a0b {IMG:estrellas} !important; }
+[data-testid="intro_panel_v2_title_card"] { width: 860px !important; max-width: 100% !important; height: 600px !important; min-height: 600px !important; padding: 0 !important; background: {IMG:globo} center / contain no-repeat !important; border: 0 !important; box-shadow: none !important; }
+[data-testid="intro_panel_v2_title_card"] > * { display: none !important; }
+[data-testid="intro_panel_v2_title_card"] { position: relative !important; }
+[data-testid="intro_panel_v2_title_card"]::before { content: ""; position: absolute; inset: 0; background: {ACC}; -webkit-mask: {IMG:acento} center / contain no-repeat; }

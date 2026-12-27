@@ -1,0 +1,54 @@
+/* === vodkaboy: blanco y negro + acento del fondo === */
+html:root, html:root body {
+    --spice-main: #17171a; --spice-rgb-main: 23,23,26;
+    --spice-highlight: #26262b; --spice-rgb-highlight: 38,38,43;
+    --spice-text: #ececf0; --spice-rgb-text: 236,236,240;
+    --spice-subtext: #a2a2ab; --spice-rgb-subtext: 162,162,171;
+    --spice-header: #8a8a93; --spice-border-inactive: #2a2a31; --spice-accent-inactive: #232329;
+    --spice-notification: var(--spice-accent);
+}
+/* los tres puntos los dibuja Spotify en (36,32) y no se pueden mover: la barra se centra en ellos */
+.spotify__container--is-desktop.spotify__os--is-linux .Root__globalNav { margin: -8px 0 0 !important; padding: 0 16px 0 44px !important; height: 50px !important; }
+.Root__globalNav::before { content: "" !important; display: none !important; }
+.main-globalNav-navLink, .main-globalNav-searchInputContainer .main-topBar-searchBar { background-color: transparent !important; }
+/* títulos de los paneles */
+.Root__nav-bar .main-yourLibraryX-entryPoints:has(.main-yourLibraryX-libraryContainer)::before { content: "lista" !important; margin-left: 8px !important; }
+.Root__main-view::before { content: "música" !important; }
+:is(.main-nowPlayingBar-container, [data-testid="now-playing-bar"])::before { content: "sonando" !important; }
+.Root__right-sidebar:has(aside:not(:empty))::before { content: none !important; }
+/* portadas y fotos en blanco y negro; con color al poner el cursor */
+:root { --display-tracklist-image: block !important; --display-coverart-image: block !important; --display-header-image: block !important; }
+img:not([src*="equaliser"]), video, .main-entityHeader-background, [style*="background-image"] { filter: grayscale(1) contrast(1.06) brightness(.94); transition: filter .4s ease, transform .4s ease, box-shadow .4s ease !important; }
+img:not([src*="equaliser"]):hover, video:hover, div:hover > img:not([src*="equaliser"]), button:hover > img, a:hover > img,
+:is(.main-trackList-trackListRow, .main-card-card, .view-homeShortcutsGrid-shortcut, [class*="listRow-isInteractive"], .main-yourLibraryX-listItem, .main-cardImage-imageWrapper,
+    .main-nowPlayingView-coverArt, .main-nowPlayingView-coverArtContainer, .main-nowPlayingWidget-nowPlaying, .main-coverSlotCollapsed-container, .main-entityHeader-imageContainer,
+    [data-testid="cover-art-container"], [data-testid="tracklist-row"], [data-testid="top-result-card"], [data-encore-id="card"], [data-encore-id="listRow"]):hover :is(img, video):not([src*="equaliser"]) { filter: none !important; }
+/* el video o la portada grande de la derecha: al entrar en su panel */
+.Root__right-sidebar:hover :is(video, img, [style*="background-image"]), .canvasVideoContainerNPV:hover video { filter: none !important; }
+/* muestra de la letra: fondo neutro y texto legible */
+.Root__right-sidebar [style*="--lyrics-color-background"], .Root__right-sidebar .main-nowPlayingView-lyricsGradient { --lyrics-color-background: #141418 !important; background: #141418 !important; }
+.Root__right-sidebar [style*="--lyrics-color-background"] div[dir="auto"], .Root__right-sidebar .main-nowPlayingView-lyricsContent * { opacity: 1 !important; color: #c4c4cc !important; }
+/* pequeño acercamiento y brillo del color de acento */
+.main-trackList-rowImage, .main-nowPlayingWidget-coverArt img { border-radius: 5px !important; }
+.main-trackList-trackListRow:hover .main-trackList-rowImage { transform: scale(1.12); box-shadow: 0 0 0 1px var(--spice-accent), 0 4px 14px rgba(0,0,0,.6); }
+.main-card-card:hover .main-cardImage-imageWrapper { box-shadow: 0 0 0 1px var(--spice-accent), 0 10px 28px rgba(0,0,0,.6) !important; border-radius: 8px !important; }
+/* sin anuncio grande ni degradados de color en el inicio */
+[data-testid="home-ads-container"], [data-testid="home-ad"] { display: none !important; }
+[data-testid="home-page"] > div:first-child:empty, .main-home-homeHeader, .main-actionBarBackground-background { background: none !important; }
+.Root__main-view :is(header, section, div)[style*="background-color"]:not([class*="card" i]):not([class*="image" i]),
+.Root__main-view .main-home-filterChipsSection, .Root__main-view .main-home-filterChipsSection::before, .Root__main-view .main-home-filterChipsSection::after,
+.Root__main-view .main-topBar-background { background-color: var(--spice-main) !important; background-image: none !important; }
+.Root__main-view [style*="--home"], .Root__main-view [style*="--background-base"] { --background-base: var(--spice-main) !important; }
+/* botones y etiquetas */
+[class*="chip" i] { border-radius: 8px !important; }
+.view-homeShortcutsGrid-shortcut { background: #1e1e22 !important; border: 1px solid var(--spice-border-inactive) !important; border-radius: 8px !important; transition: border-color .2s; }
+.view-homeShortcutsGrid-shortcut:hover { border-color: var(--spice-accent) !important; }
+/* logotipo del inicio, como el nombre del escritorio */
+.view-homeShortcutsGrid-shortcuts::before {
+    content: "███████╗██████╗  ██████╗ ████████╗██╗███████╗██╗   ██╗\A██╔════╝██╔══██╗██╔═══██╗╚══██╔══╝██║██╔════╝╚██╗ ██╔╝\A███████╗██████╔╝██║   ██║   ██║   ██║█████╗   ╚████╔╝ \A╚════██║██╔═══╝ ██║   ██║   ██║   ██║██╔══╝    ╚██╔╝  \A███████║██║     ╚██████╔╝   ██║   ██║██║        ██║   \A╚══════╝╚═╝      ╚═════╝    ╚═╝   ╚═╝╚═╝        ╚═╝   " !important;
+    white-space: pre !important; font: 700 13px/15px "JetBrainsMono Nerd Font Mono", "JetBrains Mono", monospace !important; letter-spacing: 0 !important; padding: 20px 0 26px !important;
+    background: linear-gradient(#fff, #85858f) 0 0/100% 100%; -webkit-background-clip: text; color: transparent !important; width: max-content;
+}
+/* título de listas, discos y artistas: grande y legible */
+.main-entityHeader-title h1, .main-entityHeader-title span { font: 800 46px/1.15 "JetBrainsMono Nerd Font", "JetBrains Mono", monospace !important; letter-spacing: -.02em !important; background: linear-gradient(#fff 20%, var(--spice-accent)); -webkit-background-clip: text; color: transparent !important; }
+/* === fin vodkaboy === */

@@ -1,0 +1,47 @@
+name: Reporte de error
+description: Algo no funciona como debería
+title: "[Error] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de continuar, revisa los problemas frecuentes del README.
+        **No incluyas claves ni datos personales.**
+
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción del problema
+      description: ¿Qué ocurre y qué esperabas que ocurriera?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - "Instalación"
+        - "Ventanas y atajos (niri)"
+        - "Barra y paneles (iNiR)"
+        - "Widgets ASCII"
+        - "Terminal"
+        - "Temas de programas"
+        - "Documentación"
+    validations:
+      required: true
+
+  - type: input
+    id: sistema
+    attributes:
+      label: Sistema, versión de niri y de iNiR
+      placeholder: "CachyOS, niri 26.04, iNiR 3.3.1"
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidencias
+    attributes:
+      label: Mensajes de error o capturas
+      description: "Por ejemplo, lo que muestra: systemctl --user status ascii-desk"

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Plants vs. Zombies 2 Gardendless: versión en línea oficial (play.pvzge.com) en su propia ventana.
+# La partida se guarda en ~/.local/share/pvz-gardendless, aparte del navegador: no borrar esa carpeta.
+exec brave --user-data-dir="$HOME/.local/share/pvz-gardendless" --no-first-run --no-default-browser-check --app=https://play.pvzge.com/

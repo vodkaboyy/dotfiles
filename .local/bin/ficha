@@ -1,0 +1,3 @@
+#!/bin/sh
+# Abre la ficha del equipo, o la cierra si ya está abierta
+qs -c ficha ipc call ficha cerrar >/dev/null 2>&1 || exec qs -n -d -c ficha

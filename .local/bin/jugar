@@ -1,0 +1,10 @@
+#!/bin/sh
+# jugar steam://… | heroic://… : abre el juego con el contador de FPS (MangoHud). Mostrar/ocultar: F10
+export MANGOHUD=1
+case "$1" in
+  steam://*) exec steam "$1" ;;
+  heroic://*) exec heroic "$1" ;;
+  lutris:*) exec env -u MANGOHUD lutris "$1" ;;      # Lutris ya pone el contador
+  pvz://*) exec "$HOME/.local/bin/pvz" ;;
+  *) echo "enlace no reconocido" >&2; exit 1 ;;
+esac

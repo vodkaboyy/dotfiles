@@ -1,0 +1,2 @@
+{"name":"Tema ASCII","guid":"asc.{A5C11DE5-0A5C-4000-8000-A5C11DE50001}","version":"1.0.0","minVersion":"7.0.0",
+"variations":[{"description":"Aplica los colores del tema ASCII al editor","url":"index.html","icons":["icon.png"],"type":"system","isViewer":true,"EditorsSupport":["word","cell","slide","pdf"],"isVisual":false,"isModal":false,"isInsideMode":false,"isSystem":true,"initDataType":"none","initData":"","buttons":[],"events":[]}]}

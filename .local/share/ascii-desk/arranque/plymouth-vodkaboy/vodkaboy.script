@@ -1,0 +1,49 @@
+Window.SetBackgroundTopColor(0.039, 0.039, 0.039);
+Window.SetBackgroundBottomColor(0.039, 0.039, 0.039);
+W = Window.GetWidth(); H = Window.GetHeight();
+fondo = Image("fondo.png");
+if (W != 1920 || H != 1080) fondo = fondo.Scale(W, H);
+f = Sprite(fondo); f.SetPosition(0, 0, -100);
+
+modo = Plymouth.GetMode();
+n = "arranca.png";
+if (modo == "shutdown") n = "apaga.png";
+if (modo == "reboot") n = "reinicia.png";
+if (modo == "updates" || modo == "system-upgrade" || modo == "firmware-upgrade") n = "actualiza.png";
+t = Image(n); ts = Sprite(t); ts.SetPosition(W / 2 - t.GetWidth() / 2, H / 2 - 32, 10);
+
+marco = Image("marco.png"); bx = W / 2 - marco.GetWidth() / 2; by = H / 2;
+m = Sprite(marco); m.SetPosition(bx, by, 10);
+lleno = Image("lleno.png"); vacio = Image("vacio.png");
+for (i = 0; i < 30; i++) { c[i] = Sprite(vacio); c[i].SetPosition(bx + 8 * (i + 1), by, 20); }
+
+p = 0; tic = 0; tope = 0; seg = 0;
+fun progreso(t, v) { global.p = v; global.seg = t; }
+Plymouth.SetBootProgressFunction(progreso);
+fun actualiza(v) { global.p = v / 100; }
+Plymouth.SetSystemUpdateFunction(actualiza);
+fun cuadro() {
+  global.tic++;
+  if (modo == "boot") {
+    # nunca retrocede: avanza sola hasta el 80% y salta si el sistema va más rápido
+    k = Math.Int(seg * 4.5); if (k > 24) k = 24;
+    r = Math.Int(p * 30); if (r > k) k = r;
+    if (k < global.tope) k = global.tope;
+    global.tope = k;
+  } else k = Math.Int(tic / 4) % 31;
+  if (k > 30) k = 30;
+  for (i = 0; i < 30; i++) if (i < k) c[i].SetImage(lleno); else c[i].SetImage(vacio);
+}
+Plymouth.SetRefreshFunction(cuadro);
+
+# por si algún día el sistema pide una clave o muestra un aviso
+aviso = Sprite(); aviso.SetPosition(W / 2 - 300, by + 80, 30);
+fun mensaje(s) { aviso.SetImage(Image.Text(s, 0.85, 0.85, 0.87)); aviso.SetX(W / 2 - Image.Text(s).GetWidth() / 2); }
+fun quita(s) { aviso.SetOpacity(0); }
+Plymouth.SetMessageFunction(mensaje); Plymouth.SetHideMessageFunction(quita);
+fun clave(s, n) { x = ""; for (i = 0; i < n; i++) x += "*"; aviso.SetOpacity(1); mensaje(s + " " + x); }
+Plymouth.SetDisplayPasswordFunction(clave);
+fun normal() { aviso.SetOpacity(0); }
+Plymouth.SetDisplayNormalFunction(normal);
+fun salir() { for (i = 0; i < 30; i++) c[i].SetImage(lleno); }
+Plymouth.SetQuitFunction(salir);

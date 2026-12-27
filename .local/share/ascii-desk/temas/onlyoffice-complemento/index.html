@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><script src="../v1/plugins.js"></script><script src="tema.js"></script><script>
+(function () {
+  var P = window.parent, ID = "theme-ascii";
+  function pon() {
+    try {
+      var T = P.Common.UI.Themes, L = P.localStorage;
+      if (!P.uitheme || P.uitheme.id !== ID) return;
+      if (!T.get(ID) || !T.api) { setTimeout(pon, 150); return; }
+      var css = ":root ." + ID + "{"; C = {}; for (var k in window.TEMA) { C[k] = window.TEMA[k] + " !important"; css += "--" + k + ":" + C[k] + ";"; }
+      var e = P.document.getElementById("ascii-propio"); if (!e) { e = P.document.createElement("style"); e.id = "ascii-propio"; P.document.head.appendChild(e); }
+      e.textContent = css + "}";
+      L.setItem("ui-theme-id", ID); L.removeItem("ui-theme");
+      T.refreshTheme(true, "native");
+      L.setItem("ui-theme", JSON.stringify({ id: ID, type: "dark", text: "ASCII vodkaboy", colors: C }));
+    } catch (x) { console.warn("tema ascii: " + x); }
+  }
+  window.Asc = window.Asc || {}; window.Asc.plugin = window.Asc.plugin || {};
+  window.Asc.plugin.init = function () {}; window.Asc.plugin.button = function () {};
+  pon();
+})();
+</script></head><body></body></html>

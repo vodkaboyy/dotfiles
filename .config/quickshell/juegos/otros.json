@@ -1,0 +1,8 @@
+[
+ {
+  "id": "otros-pvz",
+  "nombre": "PvZ2 Gardendless",
+  "caratula": "/home/vodkaboy/.config/quickshell/juegos/pvz.jpg",
+  "abrir": "pvz://jugar"
+ }
+]

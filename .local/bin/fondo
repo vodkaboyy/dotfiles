@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""fondo siguiente|anterior: cambia de fondo; 'anterior' vuelve a los que ya viste, en orden."""
+import sys,os,json,subprocess,fcntl
+H=os.path.expanduser("~"); F=H+"/.cache/ascii-desk/historial.json"; ACT=H+"/.local/state/quickshell/user/generated/wallpaper/path.txt"; I=H+"/.local/bin/inir"
+def ir(*a): return subprocess.run([I,"wallpaperSelector",*a],capture_output=True,text=True,timeout=15).stdout.strip()
+def main():
+    os.makedirs(os.path.dirname(F),exist_ok=True); lk=open(F+".lock","w"); fcntl.flock(lk,fcntl.LOCK_EX)
+    try: d=json.load(open(F)); L,i=d["l"],d["i"]
+    except (OSError,ValueError,KeyError): L,i=[],-1
+    try: now=open(ACT).read().strip()
+    except OSError: now=""
+    if now and not (0<=i<len(L) and L[i]==now): L=L[:i+1]+[now]; i=len(L)-1      # cambió solo (rotación o selector)
+    m=sys.argv[1]
+    if m=="anterior":
+        j=i-1
+        while j>=0 and not os.path.isfile(L[j]): j-=1
+        if j>=0: i=j; ir("set",L[i])
+        else:                                    # sin más historial: otro fondo cualquiera, para que nunca se acabe
+            import random; D=os.path.dirname(now); N=[D+"/"+x for x in os.listdir(D) if x.lower().endswith((".png",".jpg",".jpeg",".webp")) and D+"/"+x!=now] if now else []
+            if N: L.insert(0,random.choice(N)); i=0; ir("set",L[0])
+    elif m=="siguiente":
+        if i+1<len(L) and os.path.isfile(L[i+1]): i+=1; ir("set",L[i])
+        else:
+            o=ir("next").splitlines(); p=o[-1].strip() if o else ""
+            if os.path.isfile(p): L=L[:i+1]+[p]; i=len(L)-1
+    k=max(0,len(L)-200); json.dump(dict(l=L[k:],i=i-k),open(F+".tmp","w")); os.replace(F+".tmp",F)      # 'anotar' solo registra
+main()

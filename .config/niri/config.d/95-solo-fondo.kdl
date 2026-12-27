@@ -1,0 +1,5 @@
+// Lo escribe ~/.local/bin/espacios: Win+Derecha tras la última ventana deja solo el fondo.
+layer-rule {
+    match namespace="^ascii-"
+    opacity 0.0
+}

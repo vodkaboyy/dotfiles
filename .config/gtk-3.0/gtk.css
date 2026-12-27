@@ -1,0 +1,170 @@
+/*
+ * GTK Colors - Generated with iNiR theming
+ * This file is overwritten when you change wallpaper
+ */
+
+@define-color accent_color #aa9bf2;
+@define-color accent_fg_color #42386f;
+@define-color accent_bg_color #aa9bf2;
+
+@define-color window_bg_color #18181b;
+@define-color window_fg_color #e6e6ee;
+
+@define-color headerbar_bg_color #18181b;
+@define-color headerbar_fg_color #e6e6ee;
+
+@define-color popover_bg_color #1a1a1c;
+@define-color popover_fg_color #e6e6ee;
+
+@define-color view_bg_color #18181b;
+@define-color view_fg_color #e6e6ee;
+
+@define-color card_bg_color #171719;
+@define-color card_fg_color #e6e6ee;
+
+@define-color success_color #8877da;
+@define-color warning_color #9079ff;
+@define-color error_color #8b73ff;
+@define-color destructive_color #8b73ff;
+@define-color success_bg_color #8877da;
+@define-color warning_bg_color #9079ff;
+@define-color error_bg_color #8b73ff;
+@define-color destructive_bg_color #8b73ff;
+@define-color success_fg_color #18181b;
+@define-color warning_fg_color #18181b;
+@define-color error_fg_color #18181b;
+@define-color destructive_fg_color #18181b;
+
+@define-color sidebar_bg_color #18181b;
+@define-color sidebar_fg_color #e6e6ee;
+@define-color sidebar_border_color #18181b;
+@define-color sidebar_backdrop_color #18181b;
+
+headerbar {
+    background-color: #18181b;
+    box-shadow: none;
+    border-bottom: none;
+}
+
+headerbar separator {
+    background-color: transparent;
+}
+
+.nautilus-window .sidebar,
+.nautilus-window sidebar,
+placessidebar,
+placessidebar list {
+    background-color: #18181b;
+    color: #e6e6ee;
+    border-right: none;
+}
+
+placessidebar row {
+    background-color: transparent;
+    color: #e6e6ee;
+}
+
+placessidebar row:hover {
+    background-color: #2b2b2d;
+}
+
+placessidebar row:selected,
+placessidebar row:selected:hover {
+    background-color: #39393c;
+    color: #e6e6ee;
+}
+
+placessidebar image {
+    color: inherit;
+}
+
+.view {
+    background-color: #18181b;
+}
+
+separator.sidebar {
+    background-color: transparent;
+    min-width: 0;
+}
+
+/* Generic file/list selection. xdg-desktop-portal-gtk can use GtkTreeView
+ * independently of Nautilus, so sidebar-only rules are not sufficient. */
+treeview.view:selected,
+.view:selected,
+list row:selected,
+listbox row:selected {
+    background-color: #39393c;
+    color: #e6e6ee;
+}
+
+treeview.view:selected:hover,
+.view:selected:hover,
+list row:selected:hover,
+listbox row:selected:hover {
+    background-color: #444447;
+    color: #e6e6ee;
+}
+
+/* Context menus and popovers */
+popover,
+popover.background {
+    background-color: #1a1a1c;
+    color: #e6e6ee;
+}
+
+menu,
+.context-menu,
+.popup {
+    background-color: #1a1a1c;
+    color: #e6e6ee;
+}
+
+menuitem {
+    color: #e6e6ee;
+}
+
+menuitem:hover,
+menuitem:selected {
+    background-color: #2b2b2d;
+}
+
+menuitem:active,
+menuitem:selected:active {
+    background-color: #39393c;
+    color: #e6e6ee;
+}
+
+button:hover {
+    background-color: #2b2b2d;
+}
+
+button:active {
+    background-color: #39393c;
+    color: #e6e6ee;
+}
+
+button.suggested-action:not(.flat):not(:disabled) {
+    background-color: @accent_bg_color;
+    color: @accent_fg_color;
+    text-shadow: none;
+}
+
+button.suggested-action:not(.flat):not(:disabled):hover {
+    background-color: mix(@accent_bg_color, #ffffff, 0.08);
+}
+
+button.suggested-action:not(.flat):not(:disabled):active,
+button.suggested-action:not(.flat):not(:disabled):checked {
+    background-color: mix(@accent_bg_color, #ffffff, 0.15);
+}
+
+entry:focus,
+textview:focus,
+spinbutton:focus {
+    border-color: alpha(#aa9bf2, 0.60);
+    box-shadow: 0 0 0 1px alpha(#aa9bf2, 0.25) inset;
+}
+
+menu separator {
+    background-color: alpha(#e6e6ee, 0.12);
+}

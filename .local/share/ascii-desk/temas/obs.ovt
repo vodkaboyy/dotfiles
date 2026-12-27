@@ -1,0 +1,35 @@
+@OBSThemeMeta {
+    name: 'ASCII vodkaboy';
+    id: 'local.vodkaboy.Ascii';
+    extends: 'com.obsproject.Yami';
+    author: 'vodkaboy';
+    dark: 'true';
+}
+
+@OBSThemeVars {
+    --grey1: #3a3a43;
+    --grey2: #2f2f37;
+    --grey3: #2a2a31;
+    --grey4: #222228;
+    --grey5: #1c1c21;
+    --grey6: #121216;
+    --grey7: #0b0b0d;
+    --grey8: #050506;
+
+    --blue1: {ACC};
+    --blue2: {ACC2};
+    --blue3: {ACC4};
+    --blue4: {ACC5};
+    --blue5: {ACC5};
+
+    --bg_window: #0b0b0d;
+    --bg_base: #121216;
+    --bg_preview: #050506;
+    --text: #ececf0;
+    --text_light: #ffffff;
+    --text_muted: #a2a2ab;
+}
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+}

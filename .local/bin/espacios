@@ -1,0 +1,123 @@
+#!/usr/bin/python3 -IS
+"""Escritorios al estilo del usuario.
+  espacios vigilar            lo que se abra en el 1 o el 2 va al 3; en los demás se queda donde se abrió (servicio espacios.service)
+  espacios nuevo|llevar       ir a un escritorio nuevo | llevar allí la ventana actual
+  espacios derecha|izquierda  Win+flechas: moverse entre ventanas; después de la última hay un hueco con solo el fondo y la barra, y luego se vuelve a la primera (sin fin)"""
+import json,os,re,socket,sys,threading,time
+FLAG=os.path.expanduser("~/.config/niri/config.d/95-solo-fondo.kdl")
+VACIO="// Lo escribe ~/.local/bin/espacios: Win+Derecha tras la última ventana deja solo el fondo.\n"
+OCULTO=VACIO+'layer-rule {\n    match namespace="^ascii-"\n    opacity 0.0\n}\n'
+FIJAS=re.compile(r"^(spotify|code|code-oss)$",re.I)                       # tienen su sitio en el escritorio 2
+NADA=re.compile(r"^btop-grande$|portal|polkit|gcr-prompter|pinentry|xembedsniproxy|^prueba",re.I)   # ventanitas del sistema
+VISTA=os.path.expanduser("~/.cache/ascii-desk/vista.json"); HUECO="vacio-ascii"      # lo lee medusa/shell.qml
+def vista(**k):
+    try: v=json.load(open(VISTA))
+    except (OSError,ValueError): v={}
+    n={"medusa":True,"vacio":False,**v,**k}
+    if n!=v or not v:
+        os.makedirs(os.path.dirname(VISTA),exist_ok=True); open(VISTA+".tmp","w").write(json.dumps(n)); os.replace(VISTA+".tmp",VISTA)
+def conn(): s=socket.socket(socket.AF_UNIX); s.connect(os.environ["NIRI_SOCKET"]); return s
+def ask(m):
+    with conn() as s:
+        s.sendall((json.dumps(m)+"\n").encode()); r=json.loads(s.makefile().readline())
+        return next(iter(r["Ok"].values())) if isinstance(r.get("Ok"),dict) else r.get("Ok")
+def act(n,**k): return ask({"Action":{n:k}})
+def oculto():
+    try: return "opacity" in open(FLAG).read()
+    except OSError: return False
+def widgets(ver,fundido=True):
+    if oculto()!=ver: return
+    if fundido: act("DoScreenTransition",delay_ms=90)
+    open(FLAG+".tmp","w").write(VACIO if ver else OCULTO); os.replace(FLAG+".tmp",FLAG); act("LoadConfigFile")
+def vigilar():
+    vista(vacio=False); W={}; S={}; JUEGO=set(); foco=None; habia=None
+    def repasa(llega=False):
+        """widgets y medusa solo en escritorios sin ventanas; al llegar a uno vacío siempre salen"""
+        nonlocal habia
+        cur=next((w for w in S.values() if w["is_focused"]),None)
+        if not cur: return
+        aqui=any(w["workspace_id"]==cur["id"] for w in W.values())
+        if aqui: widgets(False,False)
+        elif llega or habia!=False: widgets(True,False)
+        habia=aqui; vista(medusa=not aqui and not oculto())
+    s=conn(); s.sendall(b'"EventStream"\n')
+    for l in s.makefile():
+        e=json.loads(l); k=next(iter(e)); v=e[k]
+        if k=="WorkspacesChanged": S={w["id"]:w for w in v["workspaces"]}
+        elif k=="WorkspaceActivated":
+            if v["focused"]:
+                for w in S.values(): w["is_focused"]=w["id"]==v["id"]
+                if not any(w["title"]==HUECO and w["workspace_id"]==v["id"] for w in W.values()): vista(vacio=False)
+                repasa(True)
+        elif k=="WindowsChanged": W={w["id"]:w for w in v["windows"]}
+        elif k=="WindowFocusChanged":
+            a=W.get(foco) if foco else None; b=W.get(v["id"]) if v["id"] else None
+            foco=v["id"] or foco
+            if v["id"] and a:
+                if a["title"]==HUECO and v["id"]!=a["id"]:      # se salió del hueco: esperar a que termine de deslizarse
+                    time.sleep(.4); vista(vacio=False)
+        elif k=="WindowClosed":
+            a=W.pop(v["id"],None)
+            if a and a["title"]==HUECO: vista(vacio=False)
+        elif k=="WindowOpenedOrChanged":
+            w=v["window"]; new=not W.get(w["id"],{}).get("app_id") and bool(w["app_id"]); W[w["id"]]=w; foco=w["id"] if w["is_focused"] else foco      # se coloca cuando la app se identifica
+            if new:
+                try: colocar(w,W,S)
+                except (OSError,KeyError,TypeError,StopIteration) as x: print("no se pudo colocar:",x,flush=True)
+            # Isaac pone su título después de abrirse y la regla de niri no llega a tiempo: pantalla completa una sola vez
+            if w["id"] not in JUEGO and w["app_id"]=="steam_app_250900" and "Binding of Isaac" in (w["title"] or ""):
+                JUEGO.add(w["id"]); threading.Thread(target=completa,args=(w["id"],),daemon=True).start()
+        if k in ("WindowsChanged","WindowOpenedOrChanged","WindowClosed","WorkspacesChanged"): repasa()
+def completa(i):
+    """mientras carga, el juego vuelve a ponerse en ventana: se insiste hasta que aguante 8 segundos (45 como mucho)"""
+    bien=0; fin=time.time()+45
+    while time.time()<fin and bien<4:
+        time.sleep(2)
+        try:
+            x=next((x for x in ask("Windows") if x["id"]==i),None)
+            if not x: return
+            if x["layout"]["window_size"][1]>=max(v["logical"]["height"] for v in ask("Outputs").values() if v.get("logical")): bien+=1
+            else: bien=0; act("FullscreenWindow",id=i)
+        except (OSError,KeyError,TypeError,ValueError) as z: print("pantalla completa:",z,flush=True)
+def colocar(w,W,S):
+    a=w["app_id"] or ""; me=w["workspace_id"]
+    if w["title"]==HUECO: return
+    if w["is_floating"] or NADA.search(a): return
+    S={x["id"]:x for x in ask("Workspaces")}; cur=S[me]
+    if FIJAS.search(a):                                                    # Spotify y VS Code, siempre al 2
+        to=next(x["id"] for x in S.values() if x["name"]=="II")
+        if to!=me: act("MoveWindowToWorkspace",window_id=w["id"],reference={"Id":to},focus=bool(cur["is_focused"]))
+        time.sleep(.7)                                                     # la regla de maximizar no llega a Spotify: se identifica tarde
+        x=next((x for x in ask("Windows") if x["id"]==w["id"]),None); o=ask("Outputs")
+        if x and x["layout"]["tile_size"][0]<max(v["logical"]["width"] for v in o.values() if v.get("logical")): act("MaximizeWindowToEdges",id=w["id"])
+        return
+    if cur["name"] not in ("I","II"): return                                # en el 3 o en uno creado por el usuario: se queda ahí
+    to=min((x for x in S.values() if x["output"]==cur["output"] and x["name"] not in ("I","II")),key=lambda x:x["idx"])["id"]      # el 3
+    if to!=me: act("MoveWindowToWorkspace",window_id=w["id"],reference={"Id":to},focus=bool(cur["is_focused"]))
+def vacio():
+    """el escritorio libre del final (niri siempre deja uno)"""
+    S=ask("Workspaces"); cur=next(x for x in S if x["is_focused"])
+    return max((x for x in S if x["output"]==cur["output"]),key=lambda x:x["idx"])["id"]
+if __name__=="__main__":
+    c=sys.argv[1]
+    if c=="vigilar": vigilar()
+    elif c=="nuevo": act("FocusWorkspace",reference={"Id":vacio()})
+    elif c=="hueco": act("FocusColumnLast"); vista(vacio=True)      # Ctrl+Tab tras la última ventana
+    elif c=="llevar": act("MoveWindowToWorkspace",window_id=None,reference={"Id":vacio()},focus=True)
+    else:
+        cur=next(x for x in ask("Workspaces") if x["is_focused"]); V=[w for w in ask("Windows") if w["workspace_id"]==cur["id"]]
+        if not V:                                                              # escritorio sin ventanas: solo se van o vuelven los widgets
+            ver=oculto()                                                       # cada pulsación alterna: con widgets, sin widgets…
+            if not ver: vista(medusa=False)
+            widgets(ver)
+            if ver: vista(medusa=True)
+        else:
+            col=lambda w:(w["layout"].get("pos_in_scrolling_layout") or [0])[0]; f=next((w for w in V if w["is_focused"]),None)
+            T=[col(w) for w in V if not w["is_floating"]]
+            if not f or f["is_floating"] or not T: act("FocusColumnLeft" if c=="izquierda" else "FocusColumnRight")
+            elif c=="izquierda":
+                if col(f)>min(T): act("FocusColumnLeft")
+                else: act("FocusColumnLast"); vista(vacio=True)      # antes de la primera: el hueco, que está al final
+            elif f["title"]==HUECO: act("FocusColumnFirst")          # tras el hueco se vuelve a la primera
+            elif col(f)<max(T): act("FocusColumnRight")
+            else: vista(vacio=True)                                  # tras la última: el hueco

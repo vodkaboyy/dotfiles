@@ -1,0 +1,12 @@
+#!/bin/sh
+# Abre Spotify; si se actualizó y perdió el estilo, lo vuelve a poner antes.
+export PATH="$HOME/.local/bin:$PATH"
+A="$HOME/.local/share/spotify-launcher/install/usr/share/spotify/Apps"
+if ! pgrep -f "spotify-launcher/install/usr/share/spotify/spotify" >/dev/null; then
+    spotify-launcher --no-exec
+    if [ -f "$A/xpui.spa" ] && [ ! -d "$A/xpui" ]; then
+        timeout 90 spicetify -n backup apply >"$HOME/.cache/spotify-ascii.log" 2>&1 ||
+            notify-send "Spotify" "Se actualizó y no se pudo poner el estilo; se abre normal."
+    fi
+fi
+exec spotify-launcher --skip-update "$@"

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Vodkaboy ASCII
+Description=Pantalla de carga en ASCII blanco y negro
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/vodkaboy
+ScriptFile=/usr/share/plymouth/themes/vodkaboy/vodkaboy.script

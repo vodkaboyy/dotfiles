@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problemas frecuentes
+    url: https://github.com/vodkaboyy/dotfiles#problemas-frecuentes
+    about: Lo que suele fallar y cómo se arregla.
+  - name: Problemas de seguridad
+    url: https://github.com/vodkaboyy/dotfiles/blob/develop/.github/SECURITY.md
+    about: No se cuentan en un issue. Aquí dice cómo avisar en privado.

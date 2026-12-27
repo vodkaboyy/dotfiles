@@ -1,0 +1,3 @@
+#!/bin/sh
+# Abre la ventana de juegos, o la cierra si ya está abierta
+qs -c juegos ipc call juegos cerrar >/dev/null 2>&1 || exec qs -n -d -c juegos

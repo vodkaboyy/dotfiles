@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""ciclar escritorio|ventana [atras]: salta al siguiente y al llegar al final vuelve al principio.
+Entre la última ventana y la primera hay una pantalla con solo el fondo (la hace 'espacios')."""
+import json,os,subprocess,sys
+ESP=os.path.expanduser("~/.local/bin/espacios"); HUECO="vacio-ascii"
+def q(x): return json.loads(subprocess.run(["niri","msg","--json",x],capture_output=True,text=True).stdout)
+def act(*a): subprocess.run(["niri","msg","action",*a])
+s=-1 if "atras" in sys.argv[2:] else 1; W=q("workspaces"); cur=next(w for w in W if w["is_focused"])
+if sys.argv[1]=="escritorio":
+    L=sorted((w for w in W if w["output"]==cur["output"]),key=lambda w:w["idx"])
+    L=[w for w in L if w["name"] or w["active_window_id"] is not None or w["id"]==cur["id"]]      # sin el vacío del final
+    i=[w["id"] for w in L].index(cur["id"])
+    act("focus-workspace",str(L[(i+s)%len(L)]["idx"]))
+else:
+    L=sorted((w for w in q("windows") if w["workspace_id"]==cur["id"]),key=lambda w:((w["layout"].get("pos_in_scrolling_layout") or [9999,w["id"]])))
+    en_hueco=any(w["is_focused"] and w["title"]==HUECO for w in L); L=[w for w in L if w["title"]!=HUECO]
+    i=next((k for k,w in enumerate(L) if w["is_focused"]),None)
+    if not L: subprocess.run([ESP,"derecha"])                                   # sin ventanas: solo fondo / con widgets
+    elif en_hueco: act("focus-window","--id",str(L[0 if s>0 else -1]["id"]))
+    elif i is None: act("focus-window","--id",str(L[0]["id"]))
+    elif not 0<=i+s<len(L): subprocess.run([ESP,"hueco"])
+    else: act("focus-window","--id",str(L[i+s]["id"]))

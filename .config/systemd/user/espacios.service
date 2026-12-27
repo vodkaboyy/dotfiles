@@ -1,0 +1,13 @@
+[Unit]
+Description=Las apps nuevas van al escritorio 3
+After=niri.service
+PartOf=niri.service
+Requisite=niri.service
+
+[Service]
+ExecStart=%h/.local/bin/espacios vigilar
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=niri.service
