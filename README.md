@@ -150,6 +150,22 @@ scripts/instalar.sh escritorio temas     # dos grupos
 
 </details>
 
+### Activar el estilo en cada programa
+
+Los archivos ya vienen. Los colores se escriben solos, pero algunos programas piden encender el tema **una vez** (ábrelos antes al menos una vez):
+
+| Programa | Cómo |
+|---|---|
+| Spotify (con Spicetify) | `spicetify config current_theme InirTUI color_scheme matugen extensions colores-vivos.js` y luego `spicetify backup apply` |
+| Discord (Vesktop) | Ajustes → Temas → activa `ascii.theme.css` |
+| ZapZap | Ajustes → Personalización → activa el CSS global |
+| OBS | Ajustes → Apariencia → tema `Ascii` |
+| OnlyOffice | Ajustes → Tema de la interfaz → el tema ascii |
+| Brave | Ajustes → Al iniciar → abrir `~/.local/share/ascii-desk/inicio/index.html` |
+| Code, terminal, GTK y Qt | No hay que hacer nada (Code se prepara con `scripts/activar.sh`) |
+
+No se suben las cuentas, las sesiones ni los fondos de pantalla.
+
 ### Si es una laptop
 
 | Qué | Cómo |
