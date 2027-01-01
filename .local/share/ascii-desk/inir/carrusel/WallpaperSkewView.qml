@@ -486,6 +486,16 @@ Item {
         MouseArea { anchors.fill: parent; onClicked: root.closeRequested() }
     }
 
+    // el arte del tema arriba, en el color elegido (lo genera arte-tema.py)
+    Item {
+        anchors { top: parent.top; topMargin: 8; horizontalCenter: parent.horizontalCenter }
+        width: 360; height: 150; visible: root.height >= 900; opacity: root._contentVisible ? 1 : 0
+        Behavior on opacity { NumberAnimation { duration: 260 } }
+        Image { anchors.fill: parent; fillMode: Image.PreserveAspectFit; source: "file://" + Directories.homePath + "/.local/share/ascii-desk/temas/arte-gris.png" }
+        Image { id: arteColor; anchors.fill: parent; fillMode: Image.PreserveAspectFit; visible: false; source: "file://" + Directories.homePath + "/.local/share/ascii-desk/temas/arte-color.png" }
+        MultiEffect { anchors.fill: parent; source: arteColor; colorization: 1; colorizationColor: root.accentColor }
+    }
+
     // ═══════════════════════════════════════════════════
     // DECK — skwd-style parallelogram slices
     // ═══════════════════════════════════════════════════
@@ -897,13 +907,13 @@ Item {
             width: tira.implicitWidth + 32; height: root.personalizar ? 138 : 46; radius: 14; clip: true
             Behavior on height { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
             MouseArea { anchors.fill: parent }
-            color: "#e6121216"; border.width: 1; border.color: "#2effffff"
+            color: "#e6121216"; border.width: 1; border.color: ColorUtils.applyAlpha(root.accentColor, 0.45)
             Row {
                 id: tira
                 anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 6 } spacing: 5
                 Text {
                     anchors.verticalCenter: parent.verticalCenter; rightPadding: 8
-                    text: "color de todo"; font.family: "JetBrainsMono Nerd Font Mono"; font.pixelSize: 13; color: "#86868e"
+                    text: "color de todo"; font.family: "JetBrainsMono Nerd Font Mono"; font.pixelSize: 13; color: root.accentColor
                 }
                 Repeater {
                     model: root.acentos
@@ -917,7 +927,7 @@ Item {
                             anchors.centerIn: parent
                             width: tono.auto ? parent.width : tono.activo ? 26 : zt.containsMouse ? 25 : 20
                             height: tono.auto ? 28 : width; radius: tono.auto ? 8 : width / 2
-                            color: tono.auto ? (zt.containsMouse ? "#16ffffff" : "transparent") : root._tono(tono.modelData)
+                            color: tono.auto ? (zt.containsMouse ? ColorUtils.applyAlpha(root.accentColor, 0.14) : "transparent") : root._tono(tono.modelData)
                             border.width: tono.activo ? 3 : tono.auto ? 1 : 0; border.color: tono.activo ? "#ffffff" : "#4a4a52"
                             Behavior on width { enabled: !tono.auto; NumberAnimation { duration: 160; easing.type: Easing.OutBack } }
                         }
@@ -934,7 +944,7 @@ Item {
                     width: 34; height: 34
                     Rectangle {
                         anchors.centerIn: parent; width: 28; height: 28; radius: 8
-                        color: root.aMedida ? root.accentColor : zp.containsMouse || root.personalizar ? "#26ffffff" : "transparent"
+                        color: root.aMedida ? root.accentColor : zp.containsMouse || root.personalizar ? ColorUtils.applyAlpha(root.accentColor, 0.28) : "transparent"
                         border.width: root.aMedida ? 3 : 1; border.color: root.aMedida ? "#ffffff" : "#4a4a52"
                         MaterialSymbol { anchors.centerIn: parent; text: root.personalizar ? "expand_more" : "tune"; iconSize: 18; color: root.aMedida ? "#121216" : "#d8d8de" }
                     }
@@ -986,8 +996,8 @@ Item {
                             required property string modelData
                             readonly property bool activo: root.variante === modelData
                             width: vf.implicitWidth + 22; height: 32; radius: 8
-                            color: activo ? "#26ffffff" : zv.containsMouse ? "#16ffffff" : "transparent"
-                            border.width: activo ? 2 : 1; border.color: activo ? "#e8e8ee" : "#4a4a52"
+                            color: activo ? ColorUtils.applyAlpha(root.accentColor, 0.28) : zv.containsMouse ? ColorUtils.applyAlpha(root.accentColor, 0.14) : "transparent"
+                            border.width: activo ? 2 : 1; border.color: activo ? root.accentColor : "#4a4a52"
                             Row {
                                 id: vf
                                 anchors.centerIn: parent; spacing: 7
@@ -1069,8 +1079,8 @@ Item {
         property bool activo: false
         signal pulsado()
         width: 38; height: 34; radius: 10
-        color: activo ? "#26ffffff" : zona.containsMouse ? "#16ffffff" : "transparent"
-        border.width: activo ? 2 : 0; border.color: "#e8e8ee"
+        color: activo ? ColorUtils.applyAlpha(root.accentColor, 0.28) : zona.containsMouse ? ColorUtils.applyAlpha(root.accentColor, 0.14) : "transparent"
+        border.width: activo ? 2 : 0; border.color: root.accentColor
         Behavior on color { ColorAnimation { duration: 150 } }
         MaterialSymbol { anchors.centerIn: parent; text: bt.icono; iconSize: 21; fill: 1; color: bt.activo || zona.containsMouse ? "#ffffff" : "#b8b8c0" }
         MouseArea { id: zona; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: bt.pulsado() }
@@ -1083,14 +1093,14 @@ Item {
         function closeSearch(): void { campo.text = ""; Wallpapers.searchQuery = ""; abierta = false; root.forceActiveFocus() }
         anchors { bottom: skewView.top; bottomMargin: 18; horizontalCenter: parent.horizontalCenter }
         width: fila.implicitWidth + 20; height: 50; radius: 14
-        color: "#e6121216"; border.width: 1; border.color: "#2effffff"
+        color: "#e6121216"; border.width: 1; border.color: ColorUtils.applyAlpha(root.accentColor, 0.45)
         opacity: root._contentVisible ? 1 : 0
         transform: Translate { y: root._contentVisible ? 0 : -18; Behavior on y { NumberAnimation { duration: 320; easing.type: Easing.OutCubic } } }
         Behavior on opacity { NumberAnimation { duration: 260 } }
         Row {
             id: fila
             anchors.centerIn: parent; spacing: 7
-            Text { anchors.verticalCenter: parent.verticalCenter; leftPadding: 6; rightPadding: 4; text: "fondos"; font.family: "JetBrainsMono Nerd Font Mono"; font.pixelSize: 13; color: "#86868e" }
+            Text { anchors.verticalCenter: parent.verticalCenter; leftPadding: 6; rightPadding: 4; text: "fondos"; font.family: "JetBrainsMono Nerd Font Mono"; font.pixelSize: 13; color: root.accentColor }
             Boton { icono: "grid_view"; activo: !chrome.searching; onPulsado: chrome.closeSearch() }
             Boton { icono: "shuffle"; onPulsado: root.alAzar() }
             Boton { icono: "search"; activo: chrome.searching; onPulsado: chrome.searching ? chrome.closeSearch() : chrome.openSearch() }

@@ -40,10 +40,19 @@ def escena():
 def start(n):
     x,y,w,h,f,o,c=P[n]
     op={"font_family":"JetBrainsMono Nerd Font Mono","font_size":f,"background":"#0b0b0d","foreground":"#d8d8dc","background_opacity":o,"window_padding_width":8 if o else 0,"placement_strategy":"center","cursor_blink_interval":0,"confirm_os_window_close":0,"update_check_interval":0,"allow_remote_control":"no"}
-    a=["kitten","panel","--edge=none","--layer=bottom","--focus-policy=not-allowed","--exclusive-zone=-1",f"--margin-left={x}",f"--margin-top={y}",f"--columns={w}px",f"--lines={h}px",f"--class=ascii-{n}","--config=NONE"]
+    a=["kitten","panel","--single-instance",f"--instance-group=ascii-{os.getpid()}-{f}{n if n=='foto' else ''}","--edge=none","--layer=bottom","--focus-policy=not-allowed","--exclusive-zone=-1",f"--margin-left={x}",f"--margin-top={y}",f"--columns={w}px",f"--lines={h}px",f"--class=ascii-{n}","--config=NONE"]
     for k,v in op.items(): a+=["-o",f"{k}={v}"]
     if n=="foto": a+=["-o","modify_font=cell_height -1px"]   # celdas de 4x8
     return subprocess.Popen(a+c,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,env=dict(os.environ,ASCII_SITIO=f"{x},{y},{w},{h}"))
+def vivos():
+    """widgets en marcha. Los que usan la misma letra comparten un solo proceso de kitty (ahorra memoria)"""
+    r=set()
+    for g in {id(p):p for p in G}.values():
+        for k in kids(g.pid):
+            try: c=open(f"/proc/{k}/cmdline").read().split("\0")
+            except OSError: continue
+            if len(c)>2 and c[1] in (W,M): r.add(c[2])
+    return r
 def kids(pid):
     r=[]
     for t in subprocess.run(["pgrep","-P",str(pid)],capture_output=True,text=True).stdout.split(): r+=[int(t)]+kids(t)
@@ -51,11 +60,11 @@ def kids(pid):
 Q=None
 def progs():
     r=[]
-    for m,p in R.items():
-        if m=="bonsai": continue              # sigue creciendo aunque no lo mires
+    for p in G:
         for k in kids(p.pid):
-            try: n=open(f"/proc/{k}/comm").read().strip()
+            try: n=open(f"/proc/{k}/comm").read().strip(); c=open(f"/proc/{k}/cmdline").read().split("\0")
             except OSError: continue
+            if "bonsai" in c: continue            # sigue creciendo aunque no lo mires
             if n in("python3","btop"): r.append(k)
     return r
 def visible():
@@ -66,7 +75,7 @@ def stop(*a):
     for k in progs():
         try: os.kill(k,signal.SIGCONT)
         except OSError: pass
-    for p in list(R.values())+([Q] if Q else []): p.terminate()
+    for p in G: p.terminate()
     sys.exit(0)
 import re,sys; sys.path.insert(0,D); import theme
 CFG=os.path.expanduser("~/.config/inir/config.json")
@@ -138,18 +147,15 @@ def shell_color(p):
         run(["python3",D+"/programas.py",c])
         run([H+"/.local/bin/spicetify","-n","refresh"])
     threading.Thread(target=go,daemon=True).start()
-R={}; signal.signal(signal.SIGTERM,stop); signal.signal(signal.SIGINT,stop)
+G=[]; TS={}; signal.signal(signal.SIGTERM,stop); signal.signal(signal.SIGINT,stop)
 last=wall(); last and (retheme(last),shell_color(last))
+def abre(n): G.append(start(n)); TS[n]=time.time(); time.sleep(.25)
 def todo():
-    global Q
-    Q=escena(); time.sleep(1.2)
-    for n in P: R[n]=start(n)
-def tapado():
-    """si la barra se reinicia, su fondo queda encima de los widgets"""
-    try: L=[x["namespace"] for x in json.loads(subprocess.run(["niri","msg","--json","layers"],capture_output=True,text=True,timeout=3).stdout) if x["layer"]=="Bottom"]
-    except Exception: return False
-    return "quickshell:background" in L and "ascii-sombra" in L and L.index("quickshell:background")>L.index("ascii-sombra")
+    G.append(subprocess.Popen([H+"/.local/bin/vkwidgets"]))
 todo()
+try:                                        # opcional: recordar qué charlas estaban abiertas (~/.local/bin/charlas)
+    from importlib.machinery import SourceFileLoader; sys.dont_write_bytecode=True; charlas=SourceFileLoader("charlas",H+"/.local/bin/charlas").load_module()
+except Exception: charlas=None
 def fecha(f):
     try: return os.stat(f).st_mtime_ns
     except OSError: return 0
@@ -170,16 +176,8 @@ while True:
         if n!=visto:
             if time.time()-max(n)/1e9>1.5:                # esperar a que termine de escribir
                 subprocess.run(["python3",D+"/programas.py",hx(theme.acc())],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=40); visto=tuple(map(fecha,PINTA))
-    f=not visible()
-    if f!=paused:                           # con ventanas delante, los widgets descansan
-        for k in progs():
-            try: os.kill(k,signal.SIGSTOP if f else signal.SIGCONT)
-            except OSError: pass
-        paused=f
     if vuelta%8: continue                   # lo de abajo, cada 3 segundos
-    for n,p in list(R.items()):
-        if p.poll() is not None: R[n]=start(n); paused=False
-    if Q.poll() is not None: Q=escena()
-    if vuelta%32==0 and tapado():
-        for p in list(R.values())+[Q]: p.terminate()
-        time.sleep(.6); todo(); paused=False; continue
+    if G[-1].poll() is not None: G.clear(); todo()
+    if vuelta%40==0 and charlas:
+        try: charlas.anotar()
+        except Exception as e: print("charlas:",e)

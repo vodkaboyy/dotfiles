@@ -1,0 +1,15 @@
+EL ARTE DEL TEMA
+
+Todos los dibujos son texto: se abren con cualquier editor y se pueden cambiar.
+
+  luna.txt, nubes.txt ............ la escena grande (ZapZap)
+  luna-chica.txt, nubes-chica.txt  la mediana (bloqueo, Spotify, inicio de Brave, widget del nombre)
+  vodkaboy.txt ................... el nombre en letras grandes
+  estrellas.txt .................. el cielo de fondo
+  widgets/*.txt .................. el dibujito de cada widget
+
+Colores en los widgets:  @ % # &  toman el color del sistema;  * + . ·  son estrellas blancas;
+todo lo demás sale en gris.
+
+Después de cambiar algo, para aplicarlo:  python3 ~/.local/share/ascii-desk/arte-tema.py
+(y reiniciar los widgets). O pídelo en el chat.

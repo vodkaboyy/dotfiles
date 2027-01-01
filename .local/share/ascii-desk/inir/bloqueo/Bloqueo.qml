@@ -75,6 +75,8 @@ FocusScope {
     }
     MultiEffect { anchors.fill: parent; source: fondo; blurEnabled: true; blur: .3; blurMax: 24; brightness: -.08; saturation: -1; opacity: fondo.status === Image.Ready ? .62 : 0; Behavior on opacity { NumberAnimation { duration: 500 } } }
 
+    Image { anchors.fill: parent; source: Qt.resolvedUrl("estrellas.png"); fillMode: Image.PreserveAspectCrop; opacity: .8 }
+
     // ── panel ──
     Item {
         id: lienzo
@@ -233,23 +235,13 @@ FocusScope {
                 font.pixelSize: 17; color: root.gris
             }
 
-            // retrato: el astronauta, dentro de un hexágono
+            // el arte del tema: luna en el color del sistema, nubes y nombre (lo genera arte-tema.py)
             Item {
                 id: retrato
-                width: 380; height: 352; anchors { horizontalCenter: parent.horizontalCenter; top: fecha.bottom; topMargin: 20 }
-                readonly property var p: { const w = width, h = height, a = w * .24; return [Qt.point(a, 1), Qt.point(w - a, 1), Qt.point(w - 1, h / 2), Qt.point(w - a, h - 1), Qt.point(a, h - 1), Qt.point(1, h / 2), Qt.point(a, 1)] }
-                Image { id: foto; anchors.fill: parent; source: Qt.resolvedUrl("astronauta.png"); fillMode: Image.PreserveAspectCrop; mipmap: true; visible: false }
-                Shape { id: hex; anchors.fill: parent; visible: false; layer.enabled: true; ShapePath { fillColor: "white"; strokeColor: "transparent"; PathPolyline { path: retrato.p } } }
-                MultiEffect { anchors.fill: parent; source: foto; maskEnabled: true; maskSource: hex; maskThresholdMin: .5; maskSpreadAtMin: 1; brightness: .06 }
-                Shape {
-                    anchors.fill: parent; preferredRendererType: Shape.CurveRenderer
-                    ShapePath {
-                        fillColor: "transparent"; strokeWidth: 2; joinStyle: ShapePath.RoundJoin
-                        strokeColor: GlobalStates.screenUnlockFailed ? "#ff8a9a" : campo.text.length > 0 || root.context.unlockInProgress ? root.acento : root.borde
-                        Behavior on strokeColor { ColorAnimation { duration: 250 } }
-                        PathPolyline { path: retrato.p }
-                    }
-                }
+                width: 576; height: nubes.sourceSize.height || 385; anchors { horizontalCenter: parent.horizontalCenter; top: fecha.bottom; topMargin: 18 }
+                Image { id: nubes; width: parent.width; height: parent.height; fillMode: Image.PreserveAspectFit; source: Qt.resolvedUrl("nubes.png") }
+                Image { id: lunaBlanca; anchors.fill: nubes; fillMode: Image.PreserveAspectFit; source: Qt.resolvedUrl("luna.png"); visible: false }
+                MultiEffect { anchors.fill: nubes; source: lunaBlanca; colorization: 1; colorizationColor: GlobalStates.screenUnlockFailed ? "#ff8a9a" : root.acento; brightness: root.tecla ? .12 : 0; Behavior on brightness { NumberAnimation { duration: 200 } } }
             }
 
             // contraseña

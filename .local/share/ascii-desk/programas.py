@@ -91,6 +91,8 @@ def cl(k): return "#%02x%02x%02x"%tuple(round(int(A[i:i+2],16)+(255-int(A[i:i+2]
 P16=["#232327","#e09a9a",osc(.82),cl(.45),A,osc(.7),cl(.25),"#c4c4ca","#6a6a74","#eeb4b4",cl(.2),cl(.65),cl(.35),osc(.9),cl(.55),"#ffffff"]
 FG,BG="#dcdce2","#17171a"
 pon(H+"/.config/kitty/ascii.conf",f"# lo escribe programas.py\nforeground {FG}\nbackground {BG}\ncursor {A}\ncursor_text_color {BG}\nselection_background {osc(.38)}\nselection_foreground #ffffff\nurl_color {A}\n"+"".join(f"color{i} {c}\n" for i,c in enumerate(P16)))
+# foot (la terminal principal): mismos colores, sin el "#"
+pon(H+"/.config/foot/colores.ini",f"# lo escribe programas.py\n[colors-dark]\nforeground={FG[1:]}\nbackground={BG[1:]}\ncursor={BG[1:]} {A[1:]}\nselection-background={osc(.38)[1:]}\nselection-foreground=ffffff\nurls={A[1:]}\n"+"".join(f"{'regular' if i<8 else 'bright'}{i%8}={c[1:]}\n" for i,c in enumerate(P16)))
 SEQ="".join(f"\x1b]4;{i};{c}\x1b\\" for i,c in enumerate(P16))+f"\x1b]10;{FG}\x1b\\\x1b]11;{BG}\x1b\\\x1b]12;{A}\x1b\\\x1b]17;{osc(.38)}\x1b\\"
 _s=H+"/.local/state/quickshell/user/generated/terminal/sequences.txt"
 if os.path.isdir(os.path.dirname(_s)): pon(_s,SEQ)
@@ -112,5 +114,31 @@ _d=H+"/.config/spicetify/Themes/InirTUI/"
 try:
     t=open(_d+"color.ini").read(); pon(_d+"color.ini",re.sub(r"(?m)^([\w-]+)(\s*=\s*)[0-9a-fA-F]{6}",lambda m:m[1]+m[2]+S[m[1]][1:] if m[1] in S else m[0],t))
     t=open(_d+"user.css").read(); pon(_d+"user.css",re.sub(r"(--spice-(accent|accent-active|banner|border-active|notification):\s*)#[0-9a-fA-F]{6}",lambda m:m[1]+A,t))
+except OSError: pass
+# el arte del tema en Spotify: luna en el color del sistema y nubes grises (dibujos de arte-tema.py)
+def arte_spotify():
+    import io,base64
+    from PIL import Image
+    g=Image.open(D+"/temas/arte-gris.png").convert("LA"); c=Image.open(D+"/temas/arte-color.png").convert("LA")
+    o=Image.new("RGBA",g.size)
+    for im,tinte in((g,(210,210,216)),(c,tuple(int(A[i:i+2],16) for i in(1,3,5)))):
+        k=Image.new("RGBA",g.size,tinte+(0,)); k.putalpha(im.getchannel("A")); o.alpha_composite(k)
+    b=io.BytesIO(); o.save(b,"PNG",optimize=True)
+    return ('/* === arte === */\n.view-homeShortcutsGrid-shortcuts::after { content: ""; order: -1; grid-column: 1 / -1; height: %dpx; max-width: 100%%; background: url("data:image/png;base64,%s") left center / contain no-repeat; pointer-events: none; }\n'
+            '.view-homeShortcutsGrid-shortcuts::before { order: -1; }\n/* === fin arte === */\n')%(g.size[1],base64.b64encode(b.getvalue()).decode())
+try:
+    t=open(_d+"user.css").read(); n=re.sub(r"\n*/\* === arte.*?=== fin arte === \*/\n?","",t,flags=re.S).rstrip()+"\n\n"+arte_spotify()
+    pon(_d+"user.css",n)
+except OSError: pass
+# el arte del tema en la pantalla de inicio de OnlyOffice (la enlaza onlyoffice-arte.sh)
+try:
+    import io,base64
+    from PIL import Image
+    g=Image.open(D+"/inir/bloqueo/nubes.png").convert("LA"); c=Image.open(D+"/inir/bloqueo/luna.png").convert("LA")
+    o=Image.new("RGBA",g.size)
+    for im,tinte in((g,(210,210,216)),(c,tuple(int(A[i:i+2],16) for i in(1,3,5)))):
+        k=Image.new("RGBA",g.size,tinte+(0,)); k.putalpha(im.getchannel("A")); o.alpha_composite(k)
+    b=io.BytesIO(); o.save(b,"PNG",optimize=True)
+    pon(D+"/onlyoffice-inicio.js",'document.head.insertAdjacentHTML("beforeend",'+__import__("json").dumps('<style>body::after { content: ""; position: fixed; left: calc(50%% + 40px); bottom: 12px; transform: translateX(-50%%); width: min(%dpx, 70vw); height: min(%dpx, 38vh); background: url("data:image/png;base64,%s") center bottom / contain no-repeat; pointer-events: none; z-index: 0; opacity: .6; }</style>'%(g.size[0],g.size[1],base64.b64encode(b.getvalue()).decode()))+');\n')
 except OSError: pass
 pon(ULT,A)

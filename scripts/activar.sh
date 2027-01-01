@@ -16,6 +16,13 @@ echo "Fondos"
 F="$HOME/Imágenes/Wallpapers"; mkdir -p "$F"
 if [ -n "$(ls -A "$F")" ]; then bien "$(ls "$F" | wc -l) en $F"; else echo "  · Pon al menos una imagen en $F"; fi
 
+echo "Widgets"
+if command -v cargo >/dev/null; then
+  if cargo build --release --manifest-path vkwidgets/Cargo.toml; then
+    install -Dm755 vkwidgets/target/release/vkwidgets "$HOME/.local/bin/vkwidgets"; bien "vkwidgets compilado e instalado"
+  else falla "vkwidgets no compiló: lee el mensaje de arriba (la primera vez necesita internet)"; fi
+else falla "Falta Rust: sudo pacman -S rust"; fi
+
 echo "Widgets y servicios"
 systemctl --user daemon-reload
 for s in ascii-desk espacios volumenes; do

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icono.svg" alt="dotfiles" width="104">
+  <img src="docs/logo.png" alt="VODKABOY: luna y nubes en ASCII" width="620">
 </p>
 
 <h1 align="center">dotfiles</h1>
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img alt="Versión" src="https://img.shields.io/badge/versi%C3%B3n-1.1.1-2f6f4e">
+  <img alt="Versión" src="https://img.shields.io/badge/versi%C3%B3n-1.2.0-2f6f4e">
   <img alt="Sistema" src="https://img.shields.io/badge/CachyOS%20%C2%B7%20Arch-1793D1">
   <img alt="niri" src="https://img.shields.io/badge/niri-26.04-7F52FF">
   <img alt="iNiR" src="https://img.shields.io/badge/iNiR-3.3.1-555555">
@@ -18,13 +18,17 @@
 </p>
 
 <p align="center">
-  <img src="docs/capturas/escritorio.png" alt="Escritorio con reloj, portada, letra de la canción, medusa y monitor del equipo, todo en ASCII" width="100%">
+  <img src="docs/capturas/escritorio.gif" alt="Los widgets ASCII en movimiento: reloj, medusa, fuego, lámpara de lava, bonsái y consumo del equipo" width="100%">
+</p>
+
+<p align="center">
+  <a href="docs/capturas/escritorio.mp4">Ver en video</a> · <a href="docs/capturas/escritorio.png">Ver la foto grande</a>
 </p>
 
 Aquí está la configuración completa de mi escritorio: las ventanas, la barra, los widgets, la terminal y los temas de los programas. Todo comparte
 una base gris oscuro (`#17171a`), blanco y negro, y **un solo color de acento** que sale del fondo de pantalla y cambia en todas partes a la vez.
 
-**Versión 1.1.1** · CachyOS o Arch Linux · PC o laptop · Se instala con respaldo y se puede deshacer.
+**Versión 1.2.0** · CachyOS o Arch Linux · PC o laptop · Se instala con respaldo y se puede deshacer.
 
 ## Índice
 
@@ -67,12 +71,9 @@ una base gris oscuro (`#17171a`), blanco y negro, y **un solo color de acento** 
 
 - Un equipo con **CachyOS** o **Arch Linux**, conectado a internet. Sirve igual una PC o una laptop.
 - Saber abrir una terminal y pegar comandos (`Ctrl + Shift + V`). No hace falta saber Linux.
-- Unos 20 minutos.
+- Unos 30 minutos (la primera vez se compilan los widgets).
 
 Los widgets se adaptan solos al tamaño de la pantalla. Están comprobados en 1920×1080.
-
-> **¿Usas un asistente de IA en la terminal?** Descarga el repositorio (paso 1), abre el asistente dentro de la carpeta `dotfiles` y dile:
-> *«Lee AGENTS.md e instala esta configuración en este equipo»*. Ahí tiene todo lo que necesita.
 
 ## Instalación paso a paso
 
@@ -113,7 +114,7 @@ scripts/instalar.sh --simular
 scripts/instalar.sh
 ```
 
-**5. Enciéndela.** Activa los widgets, prepara Code y comprueba que todo quedó bien:
+**5. Enciéndela.** Compila y activa los widgets, prepara Code y comprueba que todo quedó bien:
 
 ```bash
 scripts/activar.sh
@@ -134,7 +135,7 @@ scripts/instalar.sh escritorio temas     # dos grupos
 | Grupo | Qué copia |
 |---|---|
 | `escritorio` | niri, iNiR, los paneles propios, los widgets ASCII y los comandos |
-| `terminal` | kitty, fish, starship, btop, cava y fastfetch |
+| `terminal` | foot, fish, starship, btop, cava y fastfetch |
 | `temas` | GTK, Qt, Spotify, OBS, MangoHud y Code |
 
 </details>
@@ -179,6 +180,9 @@ scripts/instalar.sh escritorio temas     # dos grupos
 | `Win + Enter` | Terminal |
 | `Win + E` · `Win + W` | Archivos · navegador |
 | `Win + J` | Panel de juegos |
+| `Win + F3` | Panel de widgets |
+| `Win + Shift + Espacio` | Todas las aplicaciones |
+| `Ctrl + Alt + Supr` · `Win + Shift + Q` | Apagar, reiniciar, suspender o salir (también el botón de la barra) |
 | `Win + F2` | Volumen de cada aplicación |
 | `Ctrl + Alt + G` · `Ctrl + Alt + H` | En Code: gráfico de Git · página de inicio |
 | `Win + P` · `Win + M` | Ficha del equipo · monitor en grande |
@@ -197,17 +201,50 @@ Los míos están en [`90-user-extra.kdl`](.config/niri/config.d/90-user-extra.kd
 
 ## Personalizar
 
+### Los widgets: sin tocar ningún archivo
+
+Pulsa **`Win + F3`**. Se abre el panel de widgets:
+
+| Quiero… | Cómo |
+|---|---|
+| Poner o quitar un widget | Su interruptor en el panel |
+| Cambiar su estilo | Las miniaturas: reloj (bloques, agujas, digital, binario, palabras, aros), calendario (mes, semana, hoy, año) y más |
+| Moverlo | Arrástralo con el panel abierto |
+| Agrandarlo o achicarlo | Tira de su esquina, o usa la rueda |
+| Cambiar su color | Muestras, cuadro libre, arcoíris o un código `#rrggbb`. «En todos» lo aplica a todos |
+| Poner tu nombre | Widget «nombre», opción de texto |
+| Añadir el dibujo del tema detrás | «dibujo del tema» (viene apagado) |
+
+Todo se guarda solo en `~/.config/vkwidgets/config.json`. Las notas y tareas están en la misma carpeta.
+
+### Los dibujos ASCII
+
+Están en `~/Imágenes/Arte-ASCII` como texto normal: ábrelos con cualquier editor, cámbialos y ejecuta
+`python3 ~/.local/share/ascii-desk/arte-tema.py` para que se apliquen a ZapZap, el bloqueo y los demás.
+
+### Todo lo demás
+
 | Quiero cambiar… | Dónde |
 |---|---|
-| El nombre grande del escritorio | `VODKABOY` en `~/.local/share/ascii-desk/widget.py` |
 | El nombre de la ficha | `VODKABOY` en `~/.config/quickshell/ficha/shell.qml` |
-| La posición y el tamaño de los widgets | La tabla `P` de `~/.local/share/ascii-desk/desk.py` (x, y, ancho, alto, letra), en medidas de 1920×1080 |
-| Cuánto baja la música y en qué programas | `Win + F2`, o `~/.local/share/ascii-desk/volumen.json` |
+| El fondo y el color de todo | `Ctrl + Alt + T` |
+| Cuánto baja la música y en qué programas | `Win + F2` |
 | La intensidad del acento | El carrusel, o `VAR` en `~/.local/share/ascii-desk/theme.py` |
 | Los programas que se abren al entrar | `spawn-at-startup` en `~/.config/niri/config.d/90-user-extra.kdl` |
+| Los atajos | El mismo archivo |
 | La transparencia de las ventanas | `opacity` en ese mismo archivo |
+| La barra | `Win + I`, o `~/.config/inir/config.json` |
 
-Después de cambiar un widget, reinícialos con `systemctl --user restart ascii-desk`. Los cambios de niri se aplican solos al guardar.
+Los cambios de niri se aplican solos al guardar. Los de la barra se ven al volver a entrar.
+
+### Extras opcionales
+
+Piden contraseña de administrador y crean una instantánea antes. Léelos antes de usarlos.
+
+| Extra | Comando |
+|---|---|
+| Actualizar el sistema solo al encender | `pkexec sh ~/.local/share/ascii-desk/actualizar-instalar.sh` |
+| El dibujo del tema en OnlyOffice | `pkexec sh ~/.local/share/ascii-desk/onlyoffice-arte.sh` |
 
 ## Volver atrás
 
@@ -238,8 +275,9 @@ Las carpetas son las mismas que en la carpeta personal.
 | [`.local/share/ascii-desk`](.local/share/ascii-desk) | Widgets, colores, bloqueo, inicio de sesión y arranque |
 | [`.local/bin`](.local/bin) | Comandos propios |
 | [`scripts`](scripts) | Preparar, instalar, activar, volver atrás y revisar |
-| [`AGENTS.md`](AGENTS.md) | Guía para asistentes de IA |
-| [`docs`](docs) | Icono y capturas |
+| [`vkwidgets`](vkwidgets) | Los widgets, escritos en Rust |
+| [`Imágenes/Arte-ASCII`](Imágenes/Arte-ASCII) | Los dibujos del tema |
+| [`docs`](docs) | Logo, capturas y video |
 
 ## Problemas frecuentes
 

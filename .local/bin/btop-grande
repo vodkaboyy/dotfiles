@@ -4,4 +4,4 @@ D="$HOME/.local/share/ascii-desk"
 id=$(niri msg --json windows | jq -r '.[]|select(.app_id=="btop-grande").id' | head -1)
 [ -n "$id" ] && exec niri msg action close-window --id "$id"
 [ -f "$D/btop-grande.conf" ] || sed 's/^shown_boxes.*/shown_boxes = "cpu mem net proc gpu0"/; s/^update_ms.*/update_ms = 1000/' "$D/btop.conf" > "$D/btop-grande.conf"
-exec kitty --class btop-grande --title btop -o font_size=12 -o window_margin_width=10 btop --themes-dir "$D/themes" -c "$D/btop-grande.conf"
+exec foot --app-id=btop-grande --title=btop --font="JetBrainsMono Nerd Font:size=12" -o pad=10x10 btop --themes-dir "$D/themes" -c "$D/btop-grande.conf"

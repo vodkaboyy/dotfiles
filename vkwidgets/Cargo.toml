@@ -1,0 +1,20 @@
+[package]
+name = "vkwidgets"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+fontdue = "0.9.5"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
+libc = "0.2.192"
+resvg = { version = "0.51.0", default-features = false }
+serde_json = "1.0.158"
+smithay-client-toolkit = { version = "0.20", default-features = false, features = ["xkbcommon"] }
+wayland-client = "0.31"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "unwind"
+strip = true

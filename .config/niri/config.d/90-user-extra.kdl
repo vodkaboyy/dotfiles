@@ -64,60 +64,67 @@ layer-rule {
 
 // ═══ Atajos: paneles del video y estilo Windows ═══
 binds {
-    Mod+B { spawn "inir" "dashboard" "toggle"; }
-    Mod+U { spawn "inir" "sidebarLeft" "toggle"; }
-    Mod+A { spawn "inir" "sidebarRight" "toggle"; }
-    Mod+N { spawn "inir" "controlPanel" "toggle"; }
-    Mod+O { spawn "inir" "orbit" "open"; }
-
+    // ── Abrir cosas
+    Mod+Shift+Space repeat=false { spawn "/home/vodkaboy/.local/bin/vkwidgets" "apps"; }
+    // apagar, reiniciar, suspender o cerrar sesión (como en Windows)
+    Ctrl+Alt+Delete { spawn "inir" "session" "toggle"; }
     Mod+S repeat=false { spawn "inir" "overview" "toggle"; }
     Mod+R repeat=false { spawn "inir" "overview" "toggle"; }
+    Mod+Return { spawn "foot"; }
+    Mod+T { spawn "foot"; }
     Mod+E { spawn "dolphin"; }
+    Mod+J repeat=false { spawn "/home/vodkaboy/.local/bin/juegos"; }
+    Mod+M repeat=false { spawn "/home/vodkaboy/.local/bin/btop-grande"; }
     Mod+I { spawn "inir" "settings"; }
-    Mod+L allow-when-locked=true { spawn "inir" "lock" "activate"; }
-    Alt+F4 repeat=false { close-window; }
     Ctrl+Shift+Escape { spawn "missioncenter"; }
-    // Win+flechas arriba/abajo = escritorios (sin tope); Win+X = agrandar / restaurar
-    Mod+Up { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio" "atras"; }
-    Mod+Down { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio"; }
+
+    // ── Ventanas
+    Alt+F4 repeat=false { close-window; }
+    F11 repeat=false { fullscreen-window; }
     Mod+X repeat=false { maximize-column; }
+    Mod+Z { switch-preset-column-width; }
+    Mod+Left  { spawn "/home/vodkaboy/.local/bin/espacios" "izquierda"; }
+    Mod+Right { spawn "/home/vodkaboy/.local/bin/espacios" "derecha"; }
     Mod+Alt+Up { focus-window-up; }
     Mod+Alt+Down { focus-window-down; }
     Mod+Alt+Space { toggle-window-floating; }
-    Mod+Z { switch-preset-column-width; }
-    // sin tope: del último escritorio se pasa al primero, y al revés
+    Ctrl+Tab { spawn "/home/vodkaboy/.local/bin/ciclar" "ventana"; }
+    Ctrl+Shift+Tab { spawn "/home/vodkaboy/.local/bin/ciclar" "ventana" "atras"; }
+
+    // ── Escritorios (del último se pasa al primero)
+    Mod+Up { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio" "atras"; }
+    Mod+Down { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio"; }
+    Alt+Tab { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio"; }
+    Alt+Shift+Tab { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio" "atras"; }
     Mod+Ctrl+Right { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio"; }
     Mod+Ctrl+Left { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio" "atras"; }
     Mod+Page_Down { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio"; }
     Mod+Page_Up { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio" "atras"; }
+    Mod+Ctrl+N repeat=false { spawn "/home/vodkaboy/.local/bin/espacios" "nuevo"; }
+    Mod+Ctrl+Shift+N repeat=false { spawn "/home/vodkaboy/.local/bin/espacios" "llevar"; }
+    Mod+Ctrl+D { focus-workspace 99; }
+
+    // ── Rueda del ratón
     Mod+WheelScrollDown cooldown-ms=150 { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio"; }
     Mod+WheelScrollUp cooldown-ms=150 { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio" "atras"; }
     Mod+WheelScrollRight cooldown-ms=150 { spawn "/home/vodkaboy/.local/bin/espacios" "derecha"; }
     Mod+WheelScrollLeft cooldown-ms=150 { spawn "/home/vodkaboy/.local/bin/espacios" "izquierda"; }
     Mod+Shift+WheelScrollDown cooldown-ms=150 { spawn "/home/vodkaboy/.local/bin/espacios" "derecha"; }
     Mod+Shift+WheelScrollUp cooldown-ms=150 { spawn "/home/vodkaboy/.local/bin/espacios" "izquierda"; }
-    Mod+Ctrl+D { focus-workspace 99; }
 
-    // Alt+Tab = escritorios, Ctrl+Tab = ventanas del escritorio, F11 = pantalla completa
-    Alt+Tab { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio"; }
-    Alt+Shift+Tab { spawn "/home/vodkaboy/.local/bin/ciclar" "escritorio" "atras"; }
-    Ctrl+Tab { spawn "/home/vodkaboy/.local/bin/ciclar" "ventana"; }
-    Ctrl+Shift+Tab { spawn "/home/vodkaboy/.local/bin/ciclar" "ventana" "atras"; }
-    // Escritorio nuevo / llevar la ventana actual a uno nuevo
-    Mod+Ctrl+N repeat=false { spawn "/home/vodkaboy/.local/bin/espacios" "nuevo"; }
-    Mod+Ctrl+Shift+N repeat=false { spawn "/home/vodkaboy/.local/bin/espacios" "llevar"; }
-    F11 repeat=false { fullscreen-window; }
-    // Fondo de pantalla: siguiente / volver al anterior
-    Mod+P repeat=false { spawn "/home/vodkaboy/.local/bin/ficha"; }
+    // ── Escritorio: widgets, fondos y paneles
     Mod+F1 repeat=false { spawn "/home/vodkaboy/.local/bin/chuleta"; }
     Mod+F2 repeat=false { spawn "/home/vodkaboy/.local/bin/volumen"; }
-    Mod+J repeat=false { spawn "/home/vodkaboy/.local/bin/juegos"; }
-    Mod+M repeat=false { spawn "/home/vodkaboy/.local/bin/btop-grande"; }
+    Mod+F3 repeat=false { spawn "/home/vodkaboy/.local/bin/vkwidgets" "elegir"; }
+    Mod+P repeat=false { spawn "/home/vodkaboy/.local/bin/ficha"; }
     Ctrl+Alt+Right { spawn "/home/vodkaboy/.local/bin/fondo" "siguiente"; }
     Ctrl+Alt+Left  { spawn "/home/vodkaboy/.local/bin/fondo" "anterior"; }
-    // Moverse entre ventanas; después de la última, Derecha = hueco con solo el fondo y la barra. Izquierda vuelve.
-    Mod+Right { spawn "/home/vodkaboy/.local/bin/espacios" "derecha"; }
-    Mod+Left  { spawn "/home/vodkaboy/.local/bin/espacios" "izquierda"; }
+    Mod+A { spawn "inir" "sidebarRight" "toggle"; }
+    Mod+B { spawn "inir" "dashboard" "toggle"; }
+    Mod+U { spawn "inir" "sidebarLeft" "toggle"; }
+    Mod+N { spawn "inir" "controlPanel" "toggle"; }
+    Mod+O { spawn "inir" "orbit" "open"; }
+    Mod+L allow-when-locked=true { spawn "inir" "lock" "activate"; }
 }
 
 environment {
@@ -144,11 +151,13 @@ window-rule {
     open-focused true
 }
 window-rule {
-    match at-startup=true app-id=r#"(?i)^(spotify|code|code-oss)$"#
+    match at-startup=true
     open-focused false
 }
 spawn-at-startup "/home/vodkaboy/.local/bin/spotify-ascii"
 spawn-at-startup "code"
+// al encender, la vista queda siempre en el escritorio 1
+spawn-at-startup "sh" "-c" "sleep 8; niri msg action focus-workspace I"
 
 window-rule {
     match app-id=r#"(?i)^(brave|com\.obsproject)"#
@@ -177,4 +186,19 @@ window-rule {
     open-focused true
     default-column-width { proportion 0.86; }
     default-window-height { proportion 0.86; }
+}
+
+// ═══ Fluidez: el monitor admite 72 Hz (iba a 60) ═══
+output "HDMI-A-1" {
+    mode "1920x1080@71.910"
+}
+
+// ═══ Fondo atenuado sobre gris #17171a para que widgets y letra se lean ═══
+layer-rule {
+    match namespace="^quickshell:(background|iiBackdrop)$"
+    match namespace="^awww-daemon$"
+    opacity 0.55
+}
+overview {
+    backdrop-color "#17171a"
 }

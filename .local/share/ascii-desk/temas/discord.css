@@ -170,3 +170,6 @@ body {
 [class*="characterBackground"], [class*="artwork"], [class*="authBackground"] { filter: grayscale(1) brightness(.5) !important; }
 div:has(> [class*="authBox"]), div:has(> div > [class*="authBox"]), div:has(> div > div > [class*="authBox"]) { background: transparent !important; }
 #app-mount canvas:not([class*="emoji"]) { filter: grayscale(1) brightness(.55); }
+
+/* el arte del tema: luna y estrellas muy tenues detrás de la conversación */
+[class*="chatContent"] { background: {IMG:luna} right bottom 60px / 420px auto no-repeat, {IMG:estrellas} !important; }

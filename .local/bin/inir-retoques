@@ -2,22 +2,28 @@
 """Vuelve a poner lo propio dentro de iNiR (bloqueo y carrusel); hace falta tras actualizar iNiR. Se puede repetir."""
 import os,json,shutil,filecmp
 H=os.path.expanduser("~"); D=H+"/.local/share/ascii-desk/inir/"; P=H+"/.local/share/inir/plugins/ii/"; W=H+"/.config/quickshell/inir/modules/shared/wallpaperSelector/WallpaperSkewView.qml"
-shutil.copytree(D+"bloqueo",P+"bloqueo",dirs_exist_ok=True)
-m=json.load(open(P+"plugin.json"))
-if m["parts"].get("lockSurface")!="bloqueo/Bloqueo.qml":
-    m["parts"]["lockSurface"]="bloqueo/Bloqueo.qml"; open(P+"plugin.json.tmp","w").write(json.dumps(m,indent=2,ensure_ascii=False)+"\n"); os.replace(P+"plugin.json.tmp",P+"plugin.json"); print("bloqueo puesto")
-n=D+"carrusel/WallpaperSkewView.qml"
-if filecmp.cmp(W,n,False): pass
-elif filecmp.cmp(W,D+"carrusel/original.qml",False) or open(W).read().count("propio) ───"): shutil.copy(n,W); print("carrusel puesto")
-else: print("el carrusel de iNiR cambió: no se toca")
-o=H+"/.config/quickshell/inir/modules/shared/overview/OrbitOrbitalStage.qml"; t=open(o).read(); a="opacity: 1 - previewImage.opacity\n"      # vista de escritorios: sin icono gigante sobre la ventana
+def lee(p): return open(p).read() if os.path.exists(p) else ""      # si falta un archivo de iNiR, se salta ese retoque
+if os.path.exists(P+"plugin.json"):
+    shutil.copytree(D+"bloqueo",P+"bloqueo",dirs_exist_ok=True)
+    m=json.load(open(P+"plugin.json"))
+    if m["parts"].get("lockSurface")!="bloqueo/Bloqueo.qml":
+        m["parts"]["lockSurface"]="bloqueo/Bloqueo.qml"; open(P+"plugin.json.tmp","w").write(json.dumps(m,indent=2,ensure_ascii=False)+"\n"); os.replace(P+"plugin.json.tmp",P+"plugin.json"); print("bloqueo puesto")
+else: print("falta la barra de iNiR: el bloqueo propio no se pone")
+if os.path.exists(W):
+    n=D+"carrusel/WallpaperSkewView.qml"
+    if filecmp.cmp(W,n,False): pass
+    elif filecmp.cmp(W,D+"carrusel/original.qml",False) or open(W).read().count("propio) ───"): shutil.copy(n,W); print("carrusel puesto")
+    else: print("el carrusel de iNiR cambió: no se toca")
+else: print("no está el carrusel de iNiR: no se toca")
+o=H+"/.config/quickshell/inir/modules/shared/overview/OrbitOrbitalStage.qml"; t=lee(o); a="opacity: 1 - previewImage.opacity\n"      # vista de escritorios: sin icono gigante sobre la ventana
 if t.count(a)==1: open(o,"w").write(t.replace(a,"opacity: liveShot.streaming ? 0 : 1 - previewImage.opacity\n")); print("vista de escritorios arreglada")
-o=H+"/.config/quickshell/inir/modules/ii/bar/Workspaces.qml"; t=open(o).read(); a="            if (name.length > 0)\n                return name\n"; b="            if (name.length > 0 && !root.numberMap?.length)\n                return name\n"      # números normales en la barra, no el nombre interno (I, II)
+o=H+"/.config/quickshell/inir/modules/ii/bar/Workspaces.qml"; t=lee(o); a="            if (name.length > 0)\n                return name\n"; b="            if (name.length > 0 && !root.numberMap?.length)\n                return name\n"      # números normales en la barra, no el nombre interno (I, II)
 if t.count(a)==1: shutil.copy(o,D+"Workspaces.original.qml"); open(o,"w").write(t.replace(a,b)); print("números de la barra puestos")
 def cambia(f,pares,marca,aviso):
     """cambia trozos de un archivo de iNiR solo si están todos y aún no se habían cambiado"""
-    o=H+"/.config/quickshell/inir/modules/ii/bar/"+f; t=open(o).read()
+    o=H+"/.config/quickshell/inir/modules/ii/bar/"+f; t=lee(o)
     if marca in t: return
+    if not t: print(f+" no está: no se toca"); return
     if any(t.count(a)!=1 for a,_ in pares): print(f+" cambió en iNiR: no se toca"); return
     for a,b in pares: t=t.replace(a,b)
     open(o+".tmp","w").write(t); os.replace(o+".tmp",o); print(aviso)
@@ -55,3 +61,33 @@ cambia("SysTrayItem.qml",[(v,v.replace("visible: ","visible: !root.esTorrent && 
     IconImage {
         id: trayIcon
 """)],"esTorrent","icono de qBittorrent puesto")
+# sin el punto suelto junto a la bandeja
+cambia("SysTray.qml",[("property bool showSeparator: true","property bool showSeparator: false")],"property bool showSeparator: false","punto de la bandeja quitado")
+# punto de notificaciones pequeño y del color del sistema (marca: notifPing)
+a="color: Appearance.inirEverywhere ? Appearance.inir.colPrimary : Appearance.colors.colOnLayer0\n        z: 1"
+cambia("NotificationUnreadCount.qml",[(a,a.replace("colors.colOnLayer0","colors.colPrimary"))],"colors.colPrimary\n        z: 1","punto de notificaciones en color")
+# botón de apagado al fondo a la derecha de la barra: apagar, reiniciar, suspender o salir
+a='        "spacer": spacerComponent,\n'
+b="    Component { id: timerComponent;"
+cambia("BarContent.qml",[(a,a+'        "powerButton": apagarPropioComponent,\n'),(b,"""    Component {
+        id: apagarPropioComponent
+        CircleUtilButton {
+            id: apagarPropio
+            Layout.alignment: Qt.AlignVCenter
+            onClicked: Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/inir", "session", "toggle"])
+            MaterialSymbol {
+                horizontalAlignment: Qt.AlignHCenter
+                fill: 1
+                text: "power_settings_new"
+                iconSize: Appearance.font.pixelSize.large
+                color: Appearance.colors.colPrimary
+                StyledToolTip { extraVisibleCondition: apagarPropio.buttonHovered; text: "Apagar, reiniciar, suspender o salir" }
+            }
+        }
+    }
+"""+b)],"apagarPropioComponent","botón de apagado puesto")
+# mismo espacio entre los iconos de la derecha
+cambia("BarContent.qml",[("property real realSpacing: 15","property real realSpacing: 12 // parejo"),
+ ("Layout.rightMargin: indicatorsRowLayout.realSpacing\n","Layout.rightMargin: 0\n"),
+ ("implicitWidth: indicatorsRowLayout.implicitWidth + (root.isIslands ? 7 : 10) * 2","implicitWidth: indicatorsRowLayout.implicitWidth + (root.isIslands ? 4 : 10) * 2")],"realSpacing: 12 // parejo","espaciado de indicadores")
+cambia("SysTray.qml",[("columnSpacing: 15","columnSpacing: 12 // parejo")],"columnSpacing: 12 // parejo","espaciado de la bandeja")

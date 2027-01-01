@@ -11,7 +11,7 @@
 // Clipboard history: wl-paste watches the clipboard and cliphist stores it.
 // Text goes through inir-accel clipboard-store, which strips browser markup: `--type
 // text` is a generic name, so when a page offers only text/html (an image, or
-// rich content out of an editor like ChatGPT's), wl-paste matches that and the
+// rich content out of an web editor), wl-paste matches that and the
 // raw <meta http-equiv=...> markup is what would land in the history. Asking
 // for text/plain instead would drop those entries entirely.
 // Access via iNiR's clipboard overlay (Mod+V).

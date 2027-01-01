@@ -238,7 +238,7 @@
         "btop": true,
         "foot": true,
         "ghostty": false,
-        "kitty": true,
+        "kitty": false,
         "konsole": false,
         "lazygit": true,
         "omp": true,
@@ -276,10 +276,10 @@
     "pinned": [
       "org.kde.dolphin",
       "brave-browser",
-      "kitty"
+      "foot"
     ],
     "taskManager": "missioncenter",
-    "terminal": "kitty",
+    "terminal": "foot",
     "update": "",
     "volumeMixer": "pavucontrol"
   },
@@ -505,7 +505,7 @@
     "wallpapersByMonitor": [
       {
         "monitor": "HDMI-A-1",
-        "path": "/home/vodkaboy/Imágenes/Wallpapers/craneo-sombra.png",
+        "path": "/home/vodkaboy/Imágenes/Wallpapers/lobo-bosque.png",
         "workspaceFirst": 1,
         "workspaceLast": 4
       }
@@ -2908,7 +2908,7 @@
     },
     "restMedia": true,
     "restTimeout": 0,
-    "screenOffTimeout": 300,
+    "screenOffTimeout": 3600,
     "suspendTimeout": 0
   },
   "interactions": {
@@ -4241,10 +4241,10 @@
       "customRounding": -1,
       "edgeModulesLayout": {
         "leftOrder": [
-          "leftSidebarButton",
-          "activeWindow"
+          "leftSidebarButton"
         ],
         "rightOrder": [
+          "powerButton",
           "rightSidebarButton",
           "sysTray",
           "weather"
@@ -4254,7 +4254,7 @@
       "height": 42,
       "indicators": {
         "notifications": {
-          "showUnreadCount": true
+          "showUnreadCount": false
         }
       },
       "islands": {
@@ -4273,11 +4273,11 @@
         ],
         "left": [
           "leftSidebarButton",
-          "activeWindow",
           "resources"
         ],
         "migrated": true,
         "right": [
+          "powerButton",
           "rightSidebarButton",
           "tray",
           "utilButtons",
@@ -4387,7 +4387,7 @@
         }
       },
       "media": {
-        "maxWidth": 330
+        "maxWidth": 460
       },
       "modules": {
         "activeWindow": true,
@@ -4504,7 +4504,7 @@
       "rightScrollAction": "volume",
       "screenList": [],
       "showBackground": true,
-      "showScrollHints": true,
+      "showScrollHints": false,
       "topLeftIcon": "luna",
       "tray": {
         "filterPassive": true,
@@ -4941,7 +4941,7 @@
             "name": "Files"
           },
           {
-            "cmd": "/usr/bin/kitty",
+            "cmd": "/usr/bin/foot",
             "icon": "terminal",
             "name": "Terminal"
           },
@@ -5857,8 +5857,8 @@
     "dismissedAt": 1794918429594,
     "dismissedCommit": "28365436",
     "enabled": true,
-    "lastNotifiedAt": 1798334446090,
-    "lastNotifiedCommit": "7e2ae48f2",
+    "lastNotifiedAt": 1798767591561,
+    "lastNotifiedCommit": "d4e20ca78",
     "lastNotifiedHub": "fastfetch@1.2.0 ii@2.36.31 iris@2.33.170 nihil@4.9.5 waffle@2.34.46",
     "lastNotifiedHubAt": 1796557085111,
     "openTerminalOnUpdate": true,

@@ -10,8 +10,8 @@ command -v pacman >/dev/null || { falta "Hace falta CachyOS o Arch Linux: aquí 
 bien "$(. /etc/os-release; echo "$PRETTY_NAME")"
 [ -d /sys/class/power_supply ] && ls /sys/class/power_supply | grep -q '^BAT' && bien "Es una laptop: la barra mostrará la batería"
 
-NECESARIOS=(git niri xwayland-satellite quickshell kitty fish starship btop cava fastfetch jq playerctl libpulse
-  python-numpy python-pillow ttf-jetbrains-mono-nerd ttf-material-symbols-variable)
+NECESARIOS=(git niri xwayland-satellite quickshell foot fish starship btop cava fastfetch jq playerctl libpulse
+  python-numpy python-pillow rust ttf-jetbrains-mono-nerd ttf-material-symbols-variable)
 faltan=(); for p in "${NECESARIOS[@]}"; do pacman -T "$p" >/dev/null || faltan+=("$p"); done
 echo; echo "Programas"
 if [ ${#faltan[@]} -eq 0 ]; then bien "Están todos"

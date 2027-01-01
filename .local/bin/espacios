@@ -8,7 +8,7 @@ FLAG=os.path.expanduser("~/.config/niri/config.d/95-solo-fondo.kdl")
 VACIO="// Lo escribe ~/.local/bin/espacios: Win+Derecha tras la última ventana deja solo el fondo.\n"
 OCULTO=VACIO+'layer-rule {\n    match namespace="^ascii-"\n    opacity 0.0\n}\n'
 FIJAS=re.compile(r"^(spotify|code|code-oss)$",re.I)                       # tienen su sitio en el escritorio 2
-NADA=re.compile(r"^btop-grande$|portal|polkit|gcr-prompter|pinentry|xembedsniproxy|^prueba",re.I)   # ventanitas del sistema
+NADA=re.compile(r"^btop-grande$|^charlas$|portal|polkit|gcr-prompter|pinentry|xembedsniproxy|^prueba",re.I)   # ventanitas del sistema
 VISTA=os.path.expanduser("~/.cache/ascii-desk/vista.json"); HUECO="vacio-ascii"      # lo lee medusa/shell.qml
 def vista(**k):
     try: v=json.load(open(VISTA))
@@ -86,14 +86,15 @@ def colocar(w,W,S):
     S={x["id"]:x for x in ask("Workspaces")}; cur=S[me]
     if FIJAS.search(a):                                                    # Spotify y VS Code, siempre al 2
         to=next(x["id"] for x in S.values() if x["name"]=="II")
-        if to!=me: act("MoveWindowToWorkspace",window_id=w["id"],reference={"Id":to},focus=bool(cur["is_focused"]))
+        if to!=me: act("MoveWindowToWorkspace",window_id=w["id"],reference={"Id":to},focus=bool(cur["is_focused"] and w["is_focused"]))
         time.sleep(.7)                                                     # la regla de maximizar no llega a Spotify: se identifica tarde
         x=next((x for x in ask("Windows") if x["id"]==w["id"]),None); o=ask("Outputs")
         if x and x["layout"]["tile_size"][0]<max(v["logical"]["width"] for v in o.values() if v.get("logical")): act("MaximizeWindowToEdges",id=w["id"])
         return
     if cur["name"] not in ("I","II"): return                                # en el 3 o en uno creado por el usuario: se queda ahí
     to=min((x for x in S.values() if x["output"]==cur["output"] and x["name"] not in ("I","II")),key=lambda x:x["idx"])["id"]      # el 3
-    if to!=me: act("MoveWindowToWorkspace",window_id=w["id"],reference={"Id":to},focus=bool(cur["is_focused"]))
+    # lo que arranca sin foco se va al 3 sin llevarse la vista
+    if to!=me: act("MoveWindowToWorkspace",window_id=w["id"],reference={"Id":to},focus=bool(cur["is_focused"] and w["is_focused"]))
 def vacio():
     """el escritorio libre del final (niri siempre deja uno)"""
     S=ask("Workspaces"); cur=next(x for x in S if x["is_focused"])

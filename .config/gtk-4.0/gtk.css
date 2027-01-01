@@ -10,20 +10,20 @@
 :root {
     /* Accent */
     --accent-bg-color: #aa9bf2;
-    --accent-fg-color: #1b1b1d;
+    --accent-fg-color: #42386f;
     --accent-color: #aa9bf2;
 
     /* Window */
     --window-bg-color: #18181b;
-    --window-fg-color: #e2e2ea;
+    --window-fg-color: #e6e6ee;
 
     /* View */
     --view-bg-color: #18181b;
-    --view-fg-color: #e2e2ea;
+    --view-fg-color: #e6e6ee;
 
     /* Headerbar */
     --headerbar-bg-color: #18181b;
-    --headerbar-fg-color: #e2e2ea;
+    --headerbar-fg-color: #e6e6ee;
     --headerbar-backdrop-color: #18181b;
     --headerbar-border-color: transparent;
     --headerbar-shade-color: transparent;
@@ -31,48 +31,48 @@
 
     /* Sidebar */
     --sidebar-bg-color: #18181b;
-    --sidebar-fg-color: #e2e2ea;
+    --sidebar-fg-color: #e6e6ee;
     --sidebar-backdrop-color: #18181b;
     --sidebar-border-color: transparent;
     --sidebar-shade-color: rgba(0, 0, 0, 0.25);
 
     /* Secondary Sidebar (Nautilus places) */
     --secondary-sidebar-bg-color: #18181b;
-    --secondary-sidebar-fg-color: #e2e2ea;
+    --secondary-sidebar-fg-color: #e6e6ee;
     --secondary-sidebar-backdrop-color: #18181b;
     --secondary-sidebar-border-color: transparent;
     --secondary-sidebar-shade-color: rgba(0, 0, 0, 0.25);
 
     /* Popover */
-    --popover-bg-color: #1f1f21;
-    --popover-fg-color: #e2e2ea;
+    --popover-bg-color: #1a1a1c;
+    --popover-fg-color: #e6e6ee;
     --popover-shade-color: rgba(0, 0, 0, 0.25);
 
     /* Dialog */
-    --dialog-bg-color: #2a2a2c;
-    --dialog-fg-color: #e2e2ea;
+    --dialog-bg-color: #202022;
+    --dialog-fg-color: #e6e6ee;
 
     /* Card */
-    --card-bg-color: #1b1b1d;
-    --card-fg-color: #e2e2ea;
+    --card-bg-color: #171719;
+    --card-fg-color: #e6e6ee;
     --card-shade-color: rgba(0, 0, 0, 0.15);
 
     /* Thumbnail */
-    --thumbnail-bg-color: #353538;
-    --thumbnail-fg-color: #e2e2ea;
+    --thumbnail-bg-color: #272729;
+    --thumbnail-fg-color: #e6e6ee;
 
     /* Status: the palette's own green, amber and red, the same KDE uses */
     --success-color: #8877da;
     --success-bg-color: #8877da;
     --success-fg-color: #18181b;
-    --warning-color: #836cf1;
-    --warning-bg-color: #836cf1;
+    --warning-color: #9079ff;
+    --warning-bg-color: #9079ff;
     --warning-fg-color: #18181b;
-    --error-color: #b9abff;
-    --error-bg-color: #b9abff;
+    --error-color: #8b73ff;
+    --error-bg-color: #8b73ff;
     --error-fg-color: #18181b;
-    --destructive-color: #b9abff;
-    --destructive-bg-color: #b9abff;
+    --destructive-color: #8b73ff;
+    --destructive-bg-color: #8b73ff;
     --destructive-fg-color: #18181b;
 
     /* Misc */
@@ -89,8 +89,8 @@ gridview child:selected,
 listbox row:selected,
 row:selected,
 .view:selected {
-    background-color: #414144;
-    color: #e2e2ea;
+    background-color: #39393c;
+    color: #e6e6ee;
 }
 
 columnview row:selected:hover,
@@ -99,8 +99,8 @@ gridview child:selected:hover,
 listbox row:selected:hover,
 row:selected:hover,
 .view:selected:hover {
-    background-color: #4b4b4e;
-    color: #e2e2ea;
+    background-color: #444447;
+    color: #e6e6ee;
 }
 
 /* Tooltip styling - children need transparent bg */
@@ -109,6 +109,6 @@ tooltip * {
 }
 
 tooltip.background {
-    background-color: #1f1f21;
-    color: #e2e2ea;
+    background-color: #1a1a1c;
+    color: #e6e6ee;
 }

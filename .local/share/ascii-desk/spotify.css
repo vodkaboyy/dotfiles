@@ -45,8 +45,8 @@ img:not([src*="equaliser"]):hover, video:hover, div:hover > img:not([src*="equal
 .view-homeShortcutsGrid-shortcut:hover { border-color: var(--spice-accent) !important; }
 /* logotipo del inicio, como el nombre del escritorio */
 .view-homeShortcutsGrid-shortcuts::before {
-    content: "███████╗██████╗  ██████╗ ████████╗██╗███████╗██╗   ██╗\A██╔════╝██╔══██╗██╔═══██╗╚══██╔══╝██║██╔════╝╚██╗ ██╔╝\A███████╗██████╔╝██║   ██║   ██║   ██║█████╗   ╚████╔╝ \A╚════██║██╔═══╝ ██║   ██║   ██║   ██║██╔══╝    ╚██╔╝  \A███████║██║     ╚██████╔╝   ██║   ██║██║        ██║   \A╚══════╝╚═╝      ╚═════╝    ╚═╝   ╚═╝╚═╝        ╚═╝   " !important;
-    white-space: pre !important; font: 700 13px/15px "JetBrainsMono Nerd Font Mono", "JetBrains Mono", monospace !important; letter-spacing: 0 !important; padding: 20px 0 26px !important;
+    content: "██╗   ██╗ ██████╗ ██████╗ ██╗  ██╗ █████╗ ██████╗  ██████╗ ██╗   ██╗\A██║   ██║██╔═══██╗██╔══██╗██║ ██╔╝██╔══██╗██╔══██╗██╔═══██╗╚██╗ ██╔╝\A██║   ██║██║   ██║██║  ██║█████╔╝ ███████║██████╔╝██║   ██║ ╚████╔╝ \A╚██╗ ██╔╝██║   ██║██║  ██║██╔═██╗ ██╔══██║██╔══██╗██║   ██║  ╚██╔╝  \A ╚████╔╝ ╚██████╔╝██████╔╝██║  ██╗██║  ██║██████╔╝╚██████╔╝   ██║   \A  ╚═══╝   ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝  ╚═════╝    ╚═╝   " !important;
+    white-space: pre !important; font: 700 10px/12px "JetBrainsMono Nerd Font Mono", "JetBrains Mono", monospace !important; letter-spacing: 0 !important; padding: 6px 0 22px !important;
     background: linear-gradient(#fff, #85858f) 0 0/100% 100%; -webkit-background-clip: text; color: transparent !important; width: max-content;
 }
 /* título de listas, discos y artistas: grande y legible */

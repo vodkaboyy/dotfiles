@@ -5,8 +5,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 [ "$(id -u)" -ne 0 ] || { echo "No lo ejecutes como administrador: es para tu carpeta personal." >&2; exit 1; }
 
-ESCRITORIO=(.config/niri .config/inir .config/quickshell .config/systemd .local/share/ascii-desk .local/bin)
-TERMINAL=(.config/kitty .config/fish .config/starship.toml .config/btop .config/cava .config/fastfetch)
+ESCRITORIO=(.config/niri .config/inir .config/quickshell .config/systemd .local/share/ascii-desk .local/bin Imágenes/Arte-ASCII)
+TERMINAL=(.config/foot .config/fish .config/starship.toml .config/btop .config/cava .config/fastfetch)
 TEMAS=(.config/gtk-3.0 .config/gtk-4.0 .config/qt6ct .config/spicetify .config/obs-studio .config/MangoHud ".config/Code - OSS")
 
 simular=0; rutas=()

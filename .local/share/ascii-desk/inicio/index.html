@@ -3,6 +3,7 @@
 body{background:#0b0b0d;color:#d8d8dc;font:15px/1.5 "JetBrainsMono Nerd Font","JetBrains Mono",monospace;display:grid;place-items:center;overflow:hidden}
 body:before{content:"";position:fixed;inset:0;background:var(--f) center/cover;opacity:.55}
 body:after{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at center,#0b0b0de0 0,#0b0b0d99 45%,#0b0b0d33 100%)}
+.arte{position:relative;height:225px;margin:0 auto 6px;width:480px;max-width:100%}.arte i{position:absolute;inset:0;background:var(--c);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 main{position:relative;z-index:1;width:min(760px,92vw);text-align:center}
 pre{margin:0;font:700 clamp(9px,1.35vw,17px)/1.15 "JetBrainsMono Nerd Font Mono",monospace;background:linear-gradient(#fff,#8d8d95);-webkit-background-clip:text;color:transparent}
 #h{font-size:22px;margin:26px 0 2px;letter-spacing:.12em;color:#fff}#d{color:#8a8a93;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
@@ -12,7 +13,7 @@ input{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;font-siz
 nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 nav a{color:#b9b9c2;text-decoration:none;border:1px solid #26262c;border-radius:10px;padding:8px 16px;background:#0e0e11b3;transition:.2s}
 nav a:hover,nav a:focus-visible{color:#fff;border-color:var(--a);outline:0}nav a:before{content:"› ";color:var(--a)}
-</style></head><body><main><pre aria-label="VODKABOY">
+</style></head><body><main><div class="arte" aria-hidden="true"><i style="--c:#c4c4ca;--m:url(arte-gris.png)"></i><i style="--c:var(--a);--m:url(arte-color.png)"></i></div><pre aria-label="VODKABOY">
 ██╗   ██╗ ██████╗ ██████╗ ██╗  ██╗ █████╗ ██████╗  ██████╗ ██╗   ██╗
 ██║   ██║██╔═══██╗██╔══██╗██║ ██╔╝██╔══██╗██╔══██╗██╔═══██╗╚██╗ ██╔╝
 ██║   ██║██║   ██║██║  ██║█████╔╝ ███████║██████╔╝██║   ██║ ╚████╔╝ 

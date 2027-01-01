@@ -1,8 +1,11 @@
 if status is-interactive
     # Bienvenida: datos del equipo con una imagen al azar (~/.config/fastfetch/logos)
     function fish_greeting
-        if test "$TERM" = xterm-kitty; and test $COLUMNS -ge 80; and command -q fastfetch
-            fastfetch --logo (random choice ~/.config/fastfetch/logos/*.png)
+        if string match -qr '^(foot|xterm-kitty)' -- "$TERM"; and test $COLUMNS -ge 80; and command -q fastfetch
+            # foot dibuja las imágenes con "sixel"; kitty con su propio método
+            set -l como
+            string match -q 'foot*' -- "$TERM"; and set como --logo-type sixel
+            fastfetch $como --logo (random choice ~/.config/fastfetch/logos/*.png)
             python3 ~/.local/share/ascii-desk/saludo.py
         end
     end
